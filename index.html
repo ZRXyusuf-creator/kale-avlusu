@@ -7,6 +7,18 @@
 <meta name="description" content="Kale Avlusu: Osmanlı kalesinde birinci şahıs kılıç ve kalkan dövüşü. Telefonda ve bilgisayarda tarayıcıdan oynanır.">
 <style>html,body{margin:0;height:100%}[hidden]{display:none!important}</style>
 <title>Kale Avlusu</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Kale Avlusu">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kale Avlusu">
+<meta property="og:description" content="Osmanlı kalesinde birinci şahıs kılıç ve kalkan dövüşü. Tarayıcıdan oyna!">
+<meta property="og:image" content="https://zrxyusuf-creator.github.io/kale-avlusu/cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zrxyusuf-creator.github.io/kale-avlusu/cover.png">
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,6 +319,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       <div class="btns">
         <button id="startBtn" class="cta" type="button">OYUNA BAŞLA</button>
         <button id="saveBtn" class="cta alt" type="button">KAYIT</button>
+        <button id="installBtn" class="cta alt" type="button">İNDİR</button>
         <button id="questBtn" class="cta alt" type="button">GÖREVLER</button>
         <button id="mpBtn" class="cta alt" type="button">ÇOK OYUNCULU</button>
         <button id="shopBtn" class="cta alt" type="button">MAĞAZA</button>
@@ -1196,7 +1209,11 @@ const ITEMS = [
   { id: 'power', name: 'KILIÇ GÜCÜ', info: 'Her seviyede vuruşların %8\'i çifte hasar verir.', cost: [150, 300, 500] },
   { id: 'speed', name: 'AYAK ÇABUKLUĞU', info: 'Yürüyüş hızı her seviyede %6 artar.', cost: [100, 200, 350] },
   { id: 'boy', name: 'BOY UZAMASI', info: 'Boyun uzar: ufku daha yüksekten görürsün, menzilin biraz artar.', cost: [150, 300, 550] },
-  { id: 'army', name: 'ORDU', info: 'Arkandaki asker sayısı her seviyede 1 artar. Başlangıçta 2 askerin var.', cost: [200, 400, 700] }
+  { id: 'army', name: 'ORDU', info: 'Her seviyede arkana 1 asker katılır. Başlangıçta hiç askerin yok. Düşen askerler bir sonraki bölümde yeniden gelir.', cost: [100, 200, 350, 550, 800, 1200] },
+  { id: 'armyhp', name: 'ASKER CANI', info: 'Askerlerinin canı her seviyede %20 artar.', cost: [120, 240, 400, 650] },
+  { id: 'armygear', name: 'ASKER ZIRHI', info: 'Askerler her seviyede darbelerin %8\'ini daha az yer.', cost: [150, 300, 500, 800] },
+  { id: 'armydmg', name: 'ASKER KILICI', info: 'Askerlerin vuruşlarının her seviyede %15\'i çifte hasar verir.', cost: [150, 300, 500, 800] },
+  { id: 'medic', name: 'TABİP', info: 'Her round başında düşen askerlerinden seviye kadarı iyileşip ayağa kalkar.', cost: [250, 500, 900] }
 ];
 const ARMORS = [
   { id: 'deri', name: 'DERİ ZIRH', price: 150, red: 0.10, dur: 60, col: 0x7a5230 },
@@ -1244,7 +1261,7 @@ function cleanName(v) { return String(v).replace(/\s+/g, ' ').trim().slice(0, 16
 function addr(rest) { return save.name ? save.name + ', ' + rest : rest.charAt(0).toLocaleUpperCase('tr') + rest.slice(1); }
 const save = {
   coins: 0, em: 0, name: '', owned: [], armor: '', dur: {}, skins: ['celik'], skin: 'celik',
-  abil: { jump: false, dash: false, heal: false, smith: false, bow: false, horse: false }, lv: { shield: 0, helm: 0, sword: 0, reach: 0, power: 0, speed: 0, boy: 0, army: 0 }, level: 1, fac: '', map: {}, news: [], daily: '', pity: 0
+  abil: { jump: false, dash: false, heal: false, smith: false, bow: false, horse: false }, lv: { shield: 0, helm: 0, sword: 0, reach: 0, power: 0, speed: 0, boy: 0, army: 0, armyhp: 0, armygear: 0, armydmg: 0, medic: 0 }, level: 1, fac: '', map: {}, news: [], daily: '', pity: 0
 };
 save.incT = 0; save.q = { d: '', p: {}, c: {} }; save.st = { kills: 0, blocks: 0, wins: 0, boss: 0, provs: 0 }; save.ach = {};
 const FACS = [
@@ -1262,7 +1279,7 @@ try {
     if (typeof raw.name === 'string') save.name = cleanName(raw.name);
     for (const it of ITEMS) {
       const v = raw.lv && raw.lv[it.id];
-      if (Number.isFinite(v)) save.lv[it.id] = clamp(Math.floor(v), 0, MAXLV);
+      if (Number.isFinite(v)) save.lv[it.id] = clamp(Math.floor(v), 0, it.cost.length);
     }
     if (Array.isArray(raw.owned)) for (const a of ARMORS) if (raw.owned.indexOf(a.id) >= 0) save.owned.push(a.id);
     if (typeof raw.armor === 'string' && save.owned.indexOf(raw.armor) >= 0) save.armor = raw.armor;
@@ -1437,7 +1454,7 @@ function shopRow(list, o) {
   info.appendChild(h);
   if (o.lv !== undefined) {
     const pips = document.createElement('div'); pips.className = 'pips';
-    for (let i = 0; i < MAXLV; i++) {
+    for (let i = 0; i < (o.max || MAXLV); i++) {
       const pip = document.createElement('i'); pip.className = 'pip' + (i < o.lv ? ' on' : ''); pips.appendChild(pip);
     }
     info.appendChild(pips);
@@ -1474,9 +1491,9 @@ function renderShop() {
   } else if (shopTab === 'gear') {
     for (const it of ITEMS) {
       const lv = save.lv[it.id];
-      const maxed = lv >= MAXLV, cost = maxed ? 0 : it.cost[lv];
+      const maxed = lv >= it.cost.length, cost = maxed ? 0 : it.cost[lv];
       shopRow(list, {
-        name: it.name + '  ' + lv + '/' + MAXLV, lv: lv, info: it.info,
+        name: it.name + '  ' + lv + '/' + it.cost.length, lv: lv, max: it.cost.length, info: it.info,
         label: maxed ? 'EN ÜST' : cost + ' AKÇE', disabled: maxed || save.coins < cost, click: () => buy(it)
       });
     }
@@ -1506,7 +1523,7 @@ function renderShop() {
 }
 function buy(it) {
   const lv = save.lv[it.id];
-  if (lv >= MAXLV || save.coins < it.cost[lv]) return;
+  if (lv >= it.cost.length || save.coins < it.cost[lv]) return;
   save.coins -= it.cost[lv]; save.lv[it.id] = lv + 1;
   persist(); applyUpgrades(); sfx.coin(); renderShop();
 }
@@ -2130,7 +2147,7 @@ function spawnRound() {
   enemies.length = 0;
   phase = 'play';
   const C = levelCfg(level), boss = isBoss(level) && round === 3, B = boss ? bossOf(level) : null;
-  const bonusE = Math.floor((2 + save.lv.army) / 2);
+  const bonusE = Math.floor(save.lv.army / 2);
   const total = boss ? 1 + Math.min(2 + Math.floor(level / 15), 4) + bonusE : Math.min(12, Math.max(2, C.n - 1 + (round - 1)) + bonusE);
   for (let i = 0; i < total; i++) {
     const isB = boss && i === 0;
@@ -2155,7 +2172,7 @@ function spawnRound() {
       yaw: yaw, strafe: Math.random() < 0.5 ? 1 : -1, walk: rnd(0, 6), flash: 0, kx: 0, kz: 0
     });
   }
-  spawnArchers(); clearProjectiles(); spawnAllies(); sfx.horn();
+  spawnArchers(); clearProjectiles(); if (round === 1) spawnAllies(); else reviveAllies(); sfx.horn();
   if (boss) toast(B.name + ' karşında! Bölüm ' + level, 3200);
   else toast(level === 1 && round === 1 ? 'BÖLÜM 1. Düşman kılıcını kaldırınca KALKAN tuşunu tut.' : 'BÖLÜM ' + level + ' · ROUND ' + round + '/3', level === 1 && round === 1 ? 4200 : 2200);
 }
@@ -2508,17 +2525,27 @@ const allies = [];
 let armyHold = false;
 function setArmy(h) { armyHold = h; const b = $('armyBtn'); b.textContent = h ? 'TUT' : 'İLERİ'; b.classList.toggle('on', h); toast(h ? 'Ordu: Arkada tut' : 'Ordu: İleri saldır', 900); }
 function clearAllies() { for (const a of allies) scene.remove(a.g); allies.length = 0; }
+function reviveAllies() {
+  let k = save.lv.medic, n = 0;
+  for (const a of allies) {
+    if (k <= 0) break;
+    if (a.state !== 'dead') continue;
+    a.state = 'move'; a.hp = a.maxHp; a.t = 0; a.cd = 0.5; a.g.rotation.x = 0; a.flash = 1; k--; n++;
+  }
+  for (const a of allies) if (a.state !== 'dead') a.hp = Math.min(a.maxHp, a.hp + a.maxHp * 0.25);
+  if (n) toast('Tabip ' + n + ' askeri ayağa kaldırdı', 1800);
+}
 function spawnAllies() {
   clearAllies();
   if (mode !== 'battle') return;
-  const n = 2 + save.lv.army, fl = FACLOOK[save.fac] || FACLOOK.osman, look = save.fac && save.fac !== 'osman' ? save.fac : null;
+  const n = save.lv.army, fl = FACLOOK[save.fac] || FACLOOK.osman, look = save.fac && save.fac !== 'osman' ? save.fac : null;
   const bx = Math.sin(P.yaw), bz = Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   for (let i = 0; i < n; i++) {
     const parts = makeEnemy(fl.tints[i % fl.tints.length], i % 2, fl.accent, look);
     const off = (i - (n - 1) / 2) * 1.6, back = 3 + (i % 2) * 1.3;
     parts.g.position.set(P.pos.x + bx * back + rx * off, 0, P.pos.z + bz * back + rz * off);
     parts.g.rotation.y = P.yaw + Math.PI; scene.add(parts.g);
-    const hp = 55 + 8 * Math.min(level, 12);
+    const hp = Math.round((38 + 4 * Math.min(level, 12)) * (1 + 0.2 * save.lv.armyhp));
     allies.push({ g: parts.g, mats: parts.mats, blade: parts.blade, legL: parts.legL, legR: parts.legR, armR: parts.armR, armL: parts.armL, cape: parts.cape, hp: hp, maxHp: hp,
       state: 'move', t: 0, cd: rnd(0.3, 1), speed: 3.4, yaw: P.yaw + Math.PI, walk: rnd(0, 6), flash: 0, slot: i, hitDone: false });
   }
@@ -2530,7 +2557,7 @@ function allyDeal(e, dmg) {
 }
 function allyHurt(a, dmg) {
   if (a.state === 'dead') return;
-  a.hp -= dmg * 0.5; a.flash = 1; sfx.hurt();
+  a.hp -= dmg * Math.max(0.3, 1 - 0.08 * save.lv.armygear); a.flash = 1; sfx.hurt();
   if (a.hp <= 0) { a.state = 'dead'; a.t = 0; sfx.die(); toast('Bir askerin düştü', 900); }
 }
 function updateAlly(a, dt) {
@@ -2551,7 +2578,7 @@ function updateAlly(a, dt) {
     } else if (a.state === 'windup') { a.t += dt; if (a.t >= 0.45) { a.state = 'strike'; a.t = 0; a.hitDone = false; } }
     else if (a.state === 'strike') {
       a.t += dt;
-      if (!a.hitDone && a.t >= 0.08) { a.hitDone = true; if (te.state !== 'dead' && td < 2.6) allyDeal(te); }
+      if (!a.hitDone && a.t >= 0.08) { a.hitDone = true; if (te.state !== 'dead' && td < 2.6) allyDeal(te, Math.random() < 0.15 * save.lv.armydmg ? 2 : 1); }
       if (a.t >= 0.2) { a.state = 'recover'; a.t = 0; }
     } else if (a.state === 'recover') { a.t += dt; if (a.t >= 0.4) { a.state = 'move'; a.cd = rnd(0.9, 1.5); } }
   } else {
@@ -2805,6 +2832,17 @@ $('fsBtn').addEventListener('click', () => {
   let r;
   try { r = rq.call(de); } catch (err) { fsFail(); return; }
   Promise.resolve(r).then(() => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (err) { /* ignore */ } }).catch(fsFail);
+});
+let deferredInstall = null;
+const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || !!(window.navigator && window.navigator.standalone === true);
+if (isStandalone) $('installBtn').hidden = true;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
+window.addEventListener('appinstalled', () => { deferredInstall = null; toast('Oyun kuruldu! Ana ekranında bul.', 3000); });
+$('installBtn').addEventListener('click', () => {
+  if (deferredInstall) { const d = deferredInstall; deferredInstall = null; try { d.prompt(); } catch (err) { /* ignore */ } return; }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let framed = false; try { framed = window.self !== window.top; } catch (err) { framed = true; }
+  toast(framed ? 'Kurmak için oyunu kendi sitesinde aç.' : ios ? 'Paylaş (kare ve ok) > Ana Ekrana Ekle' : 'Tarayıcı menüsü (⋮) > Uygulamayı yükle veya Ana ekrana ekle', 5500);
 });
 document.addEventListener('fullscreenchange', () => { refreshFsBtn(); setTimeout(resize, 150); });
 document.addEventListener('webkitfullscreenchange', () => { refreshFsBtn(); setTimeout(resize, 150); });
