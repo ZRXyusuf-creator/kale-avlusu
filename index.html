@@ -185,6 +185,9 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
 .act.small.extra { width: 54px; height: 54px; font-size: 9px; top: calc(max(12px, env(safe-area-inset-top, 0px)) + 84px); bottom: auto; }
 .extra.army { right: calc(max(16px, env(safe-area-inset-right, 0px)) + 16px); }
 .extra.bow { right: calc(max(16px, env(safe-area-inset-right, 0px)) + 78px); }
+.extra.ulti { right: calc(max(16px, env(safe-area-inset-right, 0px)) + 202px); font-size: 10px; border-color: rgba(201,162,75,.5); }
+.extra.ulti.ready { background: rgba(201,162,75,.65); animation: ultiP .7s ease-in-out infinite alternate; }
+@keyframes ultiP { from { transform: scale(1); } to { transform: scale(1.12); } }
 .extra.horse { right: calc(max(16px, env(safe-area-inset-right, 0px)) + 140px); }
 .extra.on { background: rgba(201,162,75,.45); border-color: var(--gold); }
 .chestbox { position: relative; display: grid; justify-items: center; }
@@ -293,6 +296,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   <div id="saveMark" class="savemark">✓ KAYDEDİLDİ</div>
 
   <div id="pad" class="pad" hidden>
+    <button id="ultiBtn" class="ctl act small extra ulti" type="button" aria-label="Özel hamle" hidden>ULTİ</button>
     <button id="bowBtn" class="ctl act small extra bow" type="button" aria-label="Yay" hidden>YAY</button>
     <button id="horseBtn" class="ctl act small extra horse" type="button" aria-label="At" hidden>AT</button>
     <button id="armyBtn" class="ctl act small extra army" type="button" aria-label="Ordu komutu" hidden>İLERİ</button>
@@ -362,6 +366,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       <p class="lead">İki kişilik düello. İkiniz de internete bağlı olmalısınız.</p>
       <div class="rule"></div>
       <div class="btns">
+        <button id="mpKind" class="cta alt" type="button">MOD: DÜELLO</button>
         <button id="mpHost" class="cta" type="button">ODA KUR</button>
         <div class="coins"><span class="lbl">ODA KODU</span><b id="mpCodeShow">----</b></div>
         <div class="field"><label for="mpCode">ARKADAŞININ KODU</label><input id="mpCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 haneli kod"></div>
@@ -399,7 +404,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
     <div class="card wide">
       <h1>MAĞAZA</h1>
       <div class="coins"><span class="lbl">AKÇE</span><b id="shopCoins">0</b><span class="gem"></span><span class="lbl">ZÜMRÜT</span><b class="em" id="shopEm">0</b></div>
-      <div class="tabs" role="tablist"><button id="tabArmor" class="tab" type="button" role="tab" aria-selected="true">ZIRH</button><button id="tabGear" class="tab" type="button" role="tab" aria-selected="false">DONANIM</button><button id="tabSkin" class="tab" type="button" role="tab" aria-selected="false">KILIÇLAR</button><button id="tabAbil" class="tab" type="button" role="tab" aria-selected="false">ÖZELLİKLER</button><button id="tabChest" class="tab" type="button" role="tab" aria-selected="false">SANDIK</button></div>
+      <div class="tabs" role="tablist"><button id="tabArmor" class="tab" type="button" role="tab" aria-selected="true">ZIRH</button><button id="tabGear" class="tab" type="button" role="tab" aria-selected="false">DONANIM</button><button id="tabSkin" class="tab" type="button" role="tab" aria-selected="false">KILIÇLAR</button><button id="tabAbil" class="tab" type="button" role="tab" aria-selected="false">ÖZELLİKLER</button><button id="tabHero" class="tab" type="button" role="tab" aria-selected="false">KOMUTAN</button><button id="tabChest" class="tab" type="button" role="tab" aria-selected="false">SANDIK</button></div>
       <div id="shopList" class="shoplist"></div>
       <button id="shopDone" class="cta" type="button">GERİ</button>
     </div>
@@ -845,6 +850,9 @@ const hiltMat = new THREE.MeshPhongMaterial({ color: 0xc9a24b, shininess: 80, sp
 const bracerMat = new THREE.MeshPhongMaterial({ color: 0xc9a24b, shininess: 60 });
 const swordG = new THREE.Group();
 vm.add(swordG);
+const wpSpear = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.34, 8), bladeMat); wpSpear.position.set(-0.235, 0.84, 0); wpSpear.rotation.z = 0.525; wpSpear.visible = false; swordG.add(wpSpear);
+const wpAxe = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.13, 0.022), bladeMat); wpAxe.position.set(-0.11, 0.62, 0); wpAxe.rotation.z = 0.525; wpAxe.visible = false; swordG.add(wpAxe);
+const wpMace = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), bladeMat); wpMace.position.set(-0.17, 0.73, 0); wpMace.visible = false; swordG.add(wpMace);
 (function buildSword() {
   let x = 0, y = 0, ang = 0;
   const segs = 7, L = 0.105;
@@ -1156,8 +1164,19 @@ function mnoise(t, dur, vol, f) {
   const g = AC.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(fl); fl.connect(g); g.connect(MUS.g); s.start(t); s.stop(t + dur + 0.05);
 }
+const MHM = [0, -1, 2, 3, 2, -1, 1, 0, 1, 2, 3, 4, 3, -1, 2, -1, 4, -1, 5, 4, 3, 2, 3, -1, 2, 1, 0, 1, 2, -1, 0, -1];
 function musicStep(i, t, sd) {
   const tr = MUS.track;
+  if (tr === 'mehter') {
+    const k = i % 8;
+    if (k === 0 || k === 3 || k === 4) mkick(t, 0.75);
+    if (k === 2 || k === 6 || k === 7) mnoise(t, 0.06, 0.16, 3800);
+    if (k % 2 === 1) mnoise(t, 0.12, 0.1, 7000);
+    if (k === 0) mtone(t, 73.42, 'sawtooth', sd * 3.5, 0.06, 0.03);
+    const m = MHM[i % 32];
+    if (m >= 0) { mtone(t, SC[m], 'square', sd * 1.7, 0.045, 0.02); mtone(t, SC[m] * 1.006, 'sawtooth', sd * 1.7, 0.04, 0.02); mtone(t, SC[m] / 2, 'triangle', sd * 1.5, 0.05, 0.02); }
+    return;
+  }
   if (tr === 'menu') {
     const k = i % 16;
     if (k === 0) { mtone(t, 73.42, 'sine', sd * 16, 0.22, 0.8); mtone(t, 146.83, 'triangle', sd * 16, 0.05, 1.2); }
@@ -1175,12 +1194,13 @@ function musicStep(i, t, sd) {
 }
 function musicTick() {
   if (!AC || !soundOn || !MUS.track) return;
-  const bpm = MUS.track === 'menu' ? 56 : MUS.track === 'boss' ? 142 : 112, sd = 60 / bpm / 2;
+  const bpm = MUS.track === 'menu' ? 56 : MUS.track === 'boss' ? 142 : MUS.track === 'mehter' ? 108 : 112, sd = 60 / bpm / 2;
   if (MUS.next < AC.currentTime - 0.5) MUS.next = AC.currentTime + 0.05;
   while (MUS.next < AC.currentTime + 0.3) { musicStep(MUS.step, MUS.next, sd); MUS.step++; MUS.next += sd; }
 }
 function musicStart(track) {
   if (!AC) return;
+  if (track === 'battle' && save.abil.mehter) track = 'mehter';
   if (!MUS.g) { MUS.g = AC.createGain(); MUS.g.gain.value = 0.32; MUS.g.connect(master); }
   if (MUS.track !== track) { MUS.track = track; MUS.step = 0; MUS.next = AC.currentTime + 0.1; }
   if (!MUS.timer) MUS.timer = setInterval(musicTick, 60);
@@ -1188,6 +1208,7 @@ function musicStart(track) {
 
 /* ---------- game state ---------- */
 const P = { pos: new THREE.Vector3(0, 0, 8), yaw: 0, pitch: 0, hp: 100, dead: false, deadT: 0, blockAmt: 0, atkT: -1, hitDone: false, cd: 0, bob: 0, shake: 0, kick: 0, y: 0, vy: 0, dashT: 0, dashCd: 0, dashX: 0, dashZ: 0, mvx: 0, mvz: 0 };
+let coop = '', mpKind = 'duel', coopT = 0, coopSrc = null, nextEid = 1;
 let running = false, menu = true, wave = 0, kills = 0, elapsed = 0, phase = 'play', betweenT = 0, time = 0, overT = -1;
 let paused = false, runCoins = 0, maxHp = 100, blockDot = 0.3;
 let level = 1, selLevel = 1, levelEm = 0, levelBig = false, levelOpened = false, round = 1, portrait = false;
@@ -1215,6 +1236,14 @@ const ITEMS = [
   { id: 'armydmg', name: 'ASKER KILICI', info: 'Askerlerin vuruşlarının her seviyede %15\'i çifte hasar verir.', cost: [150, 300, 500, 800] },
   { id: 'medic', name: 'TABİP', info: 'Her round başında düşen askerlerinden seviye kadarı iyileşip ayağa kalkar.', cost: [250, 500, 900] }
 ];
+const HEROES = [
+  { id: 'osman', name: 'OSMAN GAZİ', cost: 6, tint: 0x2f6f3a, accent: 0xc9a24b, info: 'Devletin kurucusu. Yanında savaşır, ordundaki askerlerin canı %25 artar.' },
+  { id: 'fatih', name: 'FATİH SULTAN MEHMED', cost: 12, tint: 0x7a1f4a, accent: 0xf3d36b, info: 'İstanbul\'un fatihi. Güçlü vurur, kaleleri ve kapıları iki kat hızlı yıkar.' },
+  { id: 'yavuz', name: 'YAVUZ SULTAN SELİM', cost: 12, tint: 0x20202e, accent: 0xb3261e, info: 'Korkusuz sultan. Özel hamle çubuğun %60 daha çabuk dolar.' },
+  { id: 'kanuni', name: 'KANUNİ SULTAN SÜLEYMAN', cost: 18, tint: 0x2a3f7a, accent: 0xf3d36b, info: 'Asırlık hükümdar. Kazandığın akçe %20 artar.' },
+  { id: 'barbaros', name: 'BARBAROS HAYREDDİN', cost: 18, tint: 0x8a2a2a, accent: 0x1f6a6a, info: 'Denizlerin kaptanı. Yay hasarın 1 artar, yay %30 daha çabuk hazır olur.' }
+];
+function heroId() { return save.hero && save.heroes.indexOf(save.hero) >= 0 ? save.hero : ''; }
 const ARMORS = [
   { id: 'deri', name: 'DERİ ZIRH', price: 150, red: 0.10, dur: 60, col: 0x7a5230 },
   { id: 'kaftan', name: 'ZIRHLI KAFTAN', price: 400, red: 0.20, dur: 110, col: 0x2f5f93 },
@@ -1233,8 +1262,8 @@ const ARMORS = [
   { id: 'hunkar', name: 'HÜNKÂR ZIRHI', price: 15000, red: 0.72, dur: 900, col: 0x7a1f4a, perk: 'hp40', pk: 'Azami can 40 artar.' }
 ];
 function aperk() { const a = ARMORS.find((x) => x.id === save.armor); return a && a.perk && durOf(a) > 0 ? a.perk : ''; }
-function coinMul() { return 1 + (save.skin === 'sultan' ? 0.3 : 0) + (aperk() === 'coin' ? 0.15 : 0); }
-function reachP() { return 2.8 * (1 + 0.08 * save.lv.reach + 0.04 * save.lv.boy) * (save.skin === 'hilal' ? 1.3 : 1); }
+function coinMul() { return 1 + (save.skin === 'sultan' ? 0.3 : 0) + (aperk() === 'coin' ? 0.15 : 0) + (heroId() === 'kanuni' ? 0.2 : 0); }
+function reachP() { return 2.8 * (1 + 0.08 * save.lv.reach + 0.04 * save.lv.boy) * (save.skin === 'hilal' ? 1.3 : 1) * (save.skin === 'mizrak' ? 1.35 : 1); }
 const SKINS = [
   { id: 'celik', name: 'ÇELİK KILIÇ', rarity: '', price: 0, pw: 'Özel gücü yok.', blade: 0xd5dce3, glow: 0x000000, hilt: 0xc9a24b, spark: 0xffc566 },
   { id: 'su', name: 'SU KILICI', rarity: 'NADİR', price: 3000, pw: 'Vurduğun düşman daha uzun sersemler.', blade: 0x7cc4ff, glow: 0x0f4f9a, hilt: 0xcfe9ff, spark: 0x7cc4ff },
@@ -1245,6 +1274,9 @@ const SKINS = [
   { id: 'kan', name: 'KAN KILICI', rarity: 'DESTANİ', price: 11000, pw: 'Her vuruşta 4 can çalarsın.', blade: 0xd0303a, glow: 0x6a0810, hilt: 0x2a0a0c, spark: 0xff3a4a },
   { id: 'sultan', name: 'SULTAN KILICI', rarity: 'EFSANEVİ', price: 14000, pw: 'Kazandığın akçe %30 artar.', blade: 0xf3d36b, glow: 0x7a5a08, hilt: 0xb3261e, spark: 0xffe27a },
   { id: 'ejder', name: 'EJDER KILICI', rarity: 'EFSANEVİ', price: 20000, pw: 'Her vuruş çifte hasar verir.', blade: 0x4ad08a, glow: 0x0a6a3a, hilt: 0x1a4a30, spark: 0x7affb0 },
+  { id: 'mizrak', name: 'MIZRAK', rarity: 'DESTANİ', price: 5000, pw: 'Menzil %35 uzar, ama vuruş biraz yavaştır.', blade: 0xcfd6dc, glow: 0x000000, hilt: 0x5a3a1c, spark: 0xffd98a, wp: 'mizrak' },
+  { id: 'balta', name: 'SAVAŞ BALTASI', rarity: 'DESTANİ', price: 6500, pw: 'Her vuruş çifte hasar verir, kalkanlı düşmanın siperini deler. Vuruş yavaştır.', blade: 0xaab2ba, glow: 0x201010, hilt: 0x4a2a18, spark: 0xff9a5a, wp: 'balta' },
+  { id: 'gurz', name: 'DEMİR GÜRZ', rarity: 'DESTANİ', price: 8000, pw: 'Vurduğun düşman çok uzun sersemler ve kalkanlılar siper tutamaz.', blade: 0x8a8f96, glow: 0x101418, hilt: 0x3a2a20, spark: 0xffe0a0, wp: 'gurz' },
   { id: 'fetih', name: 'FETİH KILICI', rarity: 'EFSANEVİ', price: 30000, pw: 'Hükümdarlara çifte hasar verir.', blade: 0xffe9a8, glow: 0xb08a10, hilt: 0x8a1a1a, spark: 0xfff0b0 }
 ];
 const _gc = new THREE.Color();
@@ -1253,6 +1285,7 @@ const ABILS = [
   { id: 'jump', name: 'SIÇRAMA', info: 'Sıçra tuşuyla havaya zıplarsın. Havadayken düşman darbesi sana değmez.', cost: 3 },
   { id: 'dash', name: 'ATILMA', info: 'Atıl tuşuyla hızla fırlarsın. Atılırken darbe yemezsin.', cost: 5 },
   { id: 'heal', name: 'ŞİFA DUASI', info: 'Her bölüm sonunda canın tamamen dolar.', cost: 4 },
+  { id: 'mehter', name: 'MEHTER TAKIMI', info: 'Savaşta arkandan mehter çalar: askerlerin %25 daha çabuk vurur, sen %6 hızlı koşarsın, özel hamle çubuğu %20 daha çabuk dolar.', cost: 5 },
   { id: 'bow', name: 'YAY', info: 'Yay tuşuyla uzaktan ok atarsın. Ok 2 hasar verir, kısa bekleme süresi var. Tuş: F', cost: 4 },
   { id: 'horse', name: 'SİPAHİ ATI', info: 'At tuşuyla ata binersin: çok hızlısın, düşmanları çiğnersin ama kalkan tutamazsın. Tuş: H', cost: 6 },
   { id: 'smith', name: 'DEMİRCİ ELİ', info: 'Zırhın %25 daha geç yıpranır.', cost: 6 }
@@ -1261,8 +1294,9 @@ function cleanName(v) { return String(v).replace(/\s+/g, ' ').trim().slice(0, 16
 function addr(rest) { return save.name ? save.name + ', ' + rest : rest.charAt(0).toLocaleUpperCase('tr') + rest.slice(1); }
 const save = {
   coins: 0, em: 0, name: '', owned: [], armor: '', dur: {}, skins: ['celik'], skin: 'celik',
-  abil: { jump: false, dash: false, heal: false, smith: false, bow: false, horse: false }, lv: { shield: 0, helm: 0, sword: 0, reach: 0, power: 0, speed: 0, boy: 0, army: 0, armyhp: 0, armygear: 0, armydmg: 0, medic: 0 }, level: 1, fac: '', map: {}, news: [], daily: '', pity: 0
+  abil: { jump: false, dash: false, heal: false, smith: false, bow: false, horse: false, mehter: false }, lv: { shield: 0, helm: 0, sword: 0, reach: 0, power: 0, speed: 0, boy: 0, army: 0, armyhp: 0, armygear: 0, armydmg: 0, medic: 0 }, level: 1, fac: '', map: {}, news: [], daily: '', pity: 0
 };
+save.heroes = []; save.hero = '';
 save.incT = 0; save.q = { d: '', p: {}, c: {} }; save.st = { kills: 0, blocks: 0, wins: 0, boss: 0, provs: 0 }; save.ach = {};
 const FACS = [
   { id: 'osman', name: 'OSMANLI', col: '#2e9a5d', start: 'bursa', info: 'Bursa\'dan başlar.' },
@@ -1291,6 +1325,8 @@ try {
     if (FACS.some((f) => f.id === raw.fac)) save.fac = raw.fac;
     if (typeof raw.daily === 'string') save.daily = raw.daily.slice(0, 10);
     if (Number.isFinite(raw.incT)) save.incT = raw.incT;
+    if (Array.isArray(raw.heroes)) for (const h of HEROES) if (raw.heroes.indexOf(h.id) >= 0) save.heroes.push(h.id);
+    if (typeof raw.hero === 'string' && save.heroes.indexOf(raw.hero) >= 0) save.hero = raw.hero;
     if (raw.q && typeof raw.q === 'object') {
       if (typeof raw.q.d === 'string') save.q.d = raw.q.d.slice(0, 10);
       for (const k of ['p', 'c']) if (raw.q[k] && typeof raw.q[k] === 'object') for (const j in raw.q[k]) if (k === 'p' ? Number.isFinite(raw.q[k][j]) : raw.q[k][j] === true) save.q[k][j] = raw.q[k][j];
@@ -1414,13 +1450,14 @@ function applyUpgrades() {
   const L = save.lv;
   blockDot = [0.3, 0.1, -0.1, -0.3][L.shield];
   maxHp = 100 + 15 * L.helm;
-  ATK_DUR = 0.56 - 0.05 * L.sword;
+  ATK_DUR = (0.56 - 0.05 * L.sword) * (save.skin === 'mizrak' ? 1.2 : save.skin === 'balta' ? 1.3 : save.skin === 'gurz' ? 1.15 : 1);
   const k = 1 + 0.1 * L.shield;
   shieldG.scale.set(k, k, k);
   applyArmorLook();
   const sk = SKINS.find((x) => x.id === save.skin) || SKINS[0];
   bladeMat.color.setHex(sk.blade); bladeMat.emissive.setHex(sk.glow); hiltMat.color.setHex(sk.hilt);
   points.material.color.setHex(sk.spark);
+  wpSpear.visible = save.skin === 'mizrak'; wpAxe.visible = save.skin === 'balta'; wpMace.visible = save.skin === 'gurz';
   $('jumpBtn').hidden = !save.abil.jump; $('dashBtn').hidden = !save.abil.dash;
   refreshArmorHud();
 }
@@ -1433,7 +1470,7 @@ function earn(n) { n = Math.round(n * coinMul()); save.coins += n; runCoins += n
 
 /* shop */
 let shopFrom = 'start', shopTab = 'armor';
-const TABIDS = { armor: 'tabArmor', gear: 'tabGear', skin: 'tabSkin', abil: 'tabAbil', chest: 'tabChest' };
+const TABIDS = { armor: 'tabArmor', gear: 'tabGear', skin: 'tabSkin', abil: 'tabAbil', chest: 'tabChest', hero: 'tabHero' };
 function shopHead(list, text) {
   const h = document.createElement('h2'); h.className = 'sec'; h.textContent = text; list.appendChild(h);
 }
@@ -1500,6 +1537,14 @@ function renderShop() {
   } else if (shopTab === 'chest') {
     shopRow(list, { name: 'KÜÇÜK SANDIK', info: 'Açılışta biraz akçe, çok nadir olarak özel kılıç çıkar.', label: '80 AKÇE', disabled: save.coins < 80, click: () => buyChest(false, 80) });
     shopRow(list, { name: 'BÜYÜK SANDIK', info: 'Akçe, zümrüt ve daha yüksek özel kılıç şansı verir.', label: '400 AKÇE', disabled: save.coins < 400, click: () => buyChest(true, 400) });
+  } else if (shopTab === 'hero') {
+    shopRow(list, { name: 'KOMUTANSIZ', info: 'Yanında komutan olmadan savaşırsın.', label: heroId() ? 'SEÇ' : 'SEÇİLİ', disabled: !heroId(), click: () => { save.hero = ''; persist(); renderShop(); } });
+    for (const h of HEROES) {
+      const owned = save.heroes.indexOf(h.id) >= 0, on = heroId() === h.id;
+      shopRow(list, { name: h.name, col: h.accent, info: h.info + ' Yanında savaşan güçlü bir komutan olur.',
+        label: on ? 'SEÇİLİ' : owned ? 'SEÇ' : h.cost + ' ZÜMRÜT', disabled: on || (!owned && save.em < h.cost),
+        click: () => { if (!owned) { save.em -= h.cost; save.heroes.push(h.id); } save.hero = h.id; persist(); sfx.coin(); renderShop(); } });
+    }
   } else if (shopTab === 'skin') {
     for (const k of SKINS) {
       const owned = save.skins.indexOf(k.id) >= 0, on = save.skin === k.id;
@@ -1914,10 +1959,10 @@ function mpJoinRoom() {
 }
 function mpAttach(c) {
   mpS.conn = c; let hi = false;
-  const hello = () => { if (hi) return; hi = true; c.send({ t: 'hi', name: save.name || 'Oyuncu', fac: save.fac || 'osman', boy: save.lv.boy }); mpStatus('Bağlandı, düello başlıyor...'); };
+  const hello = () => { if (hi) return; hi = true; c.send({ t: 'hi', name: save.name || 'Oyuncu', fac: save.fac || 'osman', boy: save.lv.boy, kind: mpS.host ? mpKind : '' }); mpStatus('Bağlandı, düello başlıyor...'); };
   if (c.open) hello(); else c.on('open', hello);
   c.on('data', mpOnData);
-  c.on('close', () => { if (mpS.conn === c && mpS.started && !mpS.over && mode === 'mp') { mpS.over = true; showOver('BAĞLANTI KOPTU', 'Rakip oyundan ayrıldı.', 'ANA MENÜ'); } });
+  c.on('close', () => { if (mpS.conn === c && mpS.started && !mpS.over && (mode === 'mp' || coop)) { mpS.over = true; showOver('BAĞLANTI KOPTU', 'Rakip oyundan ayrıldı.', 'ANA MENÜ'); } });
 }
 function mpOnData(m) {
   if (!m || typeof m !== 'object') return;
@@ -1929,7 +1974,10 @@ function mpOnData(m) {
     scene.add(parts.g);
     mpS.remote = { parts: parts, name: String(m.name || 'Rakip').slice(0, 16), x: 0, z: 0, yaw: 0, tx: 0, tz: 0, tyaw: 0, atk: 0, atkT: 9, blk: 0, hp: 1, walk: 0 };
     const r = mpS.remote; r.x = r.tx = 0; r.z = r.tz = mpS.host ? -8 : 8; r.yaw = r.tyaw = mpS.host ? Math.PI : 0;
-    mpS.started = true; startGame('mp');
+    const kind = mpS.host ? mpKind : (m.kind === 'coop' ? 'coop' : 'duel');
+    if (kind === 'coop') { r.x = r.tx = mpS.host ? 3 : 0; r.z = r.tz = 8; r.yaw = r.tyaw = 0; }
+    mpS.started = true;
+    if (kind === 'coop') startGame(mpS.host ? 'coop' : 'cg'); else startGame('mp');
   } else if (!mpS.remote || mpS.over) { return; }
   else if (m.t === 's') {
     const r = mpS.remote;
@@ -1949,6 +1997,12 @@ function mpOnData(m) {
     }
   } else if (m.t === 'blk') { sfx.clank(); shake(0.4); }
   else if (m.t === 'dead') { mpWin(); }
+  else if (m.t === 'e') { coopSnap(m); }
+  else if (m.t === 'h') { coopOnHit(m); }
+  else if (m.t === 'hurt') { coopHurt(m); }
+  else if (m.t === 'stg') { const e = enemies.find((x) => x.id === m.id); if (coop === 'host' && e && e.state !== 'dead') { e.state = 'stagger'; e.t = 0; e.stagger = clamp(Number(m.s) || 0.9, 0.2, 2); } }
+  else if (m.t === 'rnd') { coopRound(m); }
+  else if (m.t === 'end') { coopShowEnd(m.w === 1); }
 }
 function mpWin() {
   if (mpS.over && P.dead) return;
@@ -1974,7 +2028,7 @@ function mpUpdate(dt) {
   let dy = r.tyaw - r.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); r.yaw += dy * k;
   const p = r.parts, sp = Math.hypot(r.x - ox, r.z - oz) / Math.max(dt, 0.001);
   r.walk += dt * Math.min(sp, 5) * 2.2;
-  p.g.position.set(r.x, 0, r.z); p.g.rotation.y = r.yaw + Math.PI;
+  p.g.position.set(r.x, 0, r.z); p.g.rotation.y = r.yaw + Math.PI; p.g.rotation.x = (coop && r.hp <= 0) ? -1.5 : 0;
   const mvAmt = Math.min(1, sp / 2.5);
   p.legL.rotation.x = Math.sin(r.walk) * 0.7 * mvAmt; p.legR.rotation.x = -Math.sin(r.walk) * 0.7 * mvAmt;
   r.atkT += dt;
@@ -1985,6 +2039,133 @@ function mpUpdate(dt) {
   if (!mpS.over) {
     mpS.sendT -= dt;
     if (mpS.sendT <= 0) { mpS.sendT = 0.06; mpSend({ t: 's', x: P.pos.x, z: P.pos.z, yaw: P.yaw, a: P.atkT >= 0 ? 1 : 0, b: P.blockAmt > 0.55 ? 1 : 0, hp: P.hp / maxHp }); }
+  }
+}
+
+/* ---------- co-op (takım) ---------- */
+const COOP_PROXY = { remote: true, state: 'move', hp: 1, g: { position: { x: 0, z: 0 } } };
+const ST = ['wait', 'move', 'windup', 'strike', 'recover', 'stagger', 'dead'];
+function coopRemoteAlive() { return coop === 'host' && !!mpS.remote && mpS.remote.hp > 0 && !mpS.over; }
+function coopShowEnd(win) {
+  mpS.over = true;
+  if (win) { earn(120); sfx.win(); showOver('ZAFER', addr('takım olarak bölüm ' + level + ' kazandınız. +120 akçe.'), 'ANA MENÜ'); }
+  else { sfx.lose(); showOver('YENİLDİNİZ', addr('ikiniz de düştünüz.'), 'ANA MENÜ'); }
+}
+function coopEnd(win) { if (mpS.over) return; mpSend({ t: 'end', w: win ? 1 : 0 }); coopShowEnd(win); }
+function coopReviveOrHeal() {
+  if (P.dead) { P.dead = false; P.hp = Math.round(maxHp * 0.5); P.deadT = 0; overT = -1; toast('Yeniden ayağa kalktın!', 1600); }
+  else P.hp = Math.min(maxHp, P.hp + 20);
+}
+function coopRoundStart() {
+  if (!mpS.remote) return;
+  if (round > 1) { coopReviveOrHeal(); if (mpS.remote.hp <= 0) mpS.remote.hp = 0.5; }
+  mpSend({ t: 'rnd', r: round, L: level });
+}
+function coopRound(m) {
+  if (coop !== 'guest') return;
+  if (Number.isFinite(m.L)) level = clamp(m.L | 0, 1, 999);
+  if (Number.isFinite(m.r)) round = clamp(m.r | 0, 1, 3);
+  if (round > 1) coopReviveOrHeal();
+  toast('BÖLÜM ' + level + ' · ROUND ' + round + '/3', 2000);
+}
+function coopHostUpdate(dt) {
+  if (mpS.over || !mpS.remote) return;
+  if (P.dead && P.deadT > 0.5 && mpS.remote.hp <= 0) { coopEnd(false); return; }
+  coopT -= dt; if (coopT > 0) return;
+  coopT = 0.1;
+  const r2 = (v) => Math.round(v * 100) / 100, l = [];
+  for (const e of enemies) {
+    if (e.gone || e.id === undefined) continue;
+    const si = ST.indexOf(e.state);
+    l.push([e.id, r2(e.g.position.x), r2(e.g.position.z), r2(e.yaw), si < 0 ? 1 : si, Math.round(e.hp * 10) / 10, e.ti || 0, e.boss ? 1 : 0, e.type || 'kilic', e.maxHp]);
+  }
+  mpSend({ t: 'e', L: level, r: round, l: l });
+}
+function coopOnHit(m) {
+  if (coop !== 'host') return;
+  const e = enemies.find((x) => x.id === m.id);
+  if (!e || e.state === 'dead') return;
+  const dmg = clamp(Number(m.d) || 0, 0, 8), kx = clamp(Number(m.kx) || 0, -1, 1), kz = clamp(Number(m.kz) || 0, -1, 1);
+  e.hp -= dmg; e.flash = 1; e.kx = kx * 5; e.kz = kz * 5; sfx.hit();
+  burst(e.g.position.x, 1.4, e.g.position.z, 10, 3);
+  if (e.hp <= 0) { e.state = 'dead'; e.t = 0; kills++; sfx.die(); earn(e.boss ? 50 : 10); }
+  else if (!(e.boss && (e.state === 'windup' || e.state === 'strike'))) { e.state = 'stagger'; e.t = 0; e.stagger = e.boss ? 0.2 : 0.5; }
+}
+function coopHurt(m) {
+  if (coop !== 'guest' || P.dead || !running) return;
+  const raw = clamp(Number(m.d) || 0, 0, 60);
+  if (P.dashT > 0 || P.y > 0.45) { toast('Kaçtın', 600); return; }
+  const dx = (Number(m.x) || 0) - P.pos.x, dz = (Number(m.z) || 0) - P.pos.z, dist = Math.max(0.001, Math.hypot(dx, dz));
+  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
+  if (P.blockAmt > 0.55 && (fx * dx + fz * dz) / dist > blockDot) {
+    sfx.clank(); P.kick = 1; shake(0.5); bump('blocks');
+    mpSend({ t: 'stg', id: m.id, s: 0.9 + 0.25 * save.lv.shield });
+  } else {
+    P.hp = Math.max(0, P.hp - hurtAmount(raw)); sfx.hurt(); hurtFlash(); shake(1);
+    if (P.hp <= 0) die();
+  }
+}
+function coopMakeEnemy(a) {
+  const boss = a[7] === 1, B = boss ? bossOf(level) : null, ti = a[6] | 0, C = levelCfg(level);
+  const parts = boss ? makeEnemy(B.tint, 2, B.accent) : makeEnemy(TINTS[ti % TINTS.length], ti % 2);
+  if (boss) parts.g.scale.set(1.65, 1.65, 1.65);
+  parts.g.position.set(+a[1] || 0, 0, +a[2] || 0); scene.add(parts.g);
+  const e = { id: a[0], g: parts.g, mats: parts.mats, blade: parts.blade, legL: parts.legL, legR: parts.legR, armR: parts.armR, armL: parts.armL, cape: parts.cape,
+    hp: 5, maxHp: 5, boss: boss, name: boss ? B.name : '', range: boss ? 2.8 : ATK_RANGE, speed: C.speed, windup: boss ? 0.7 : C.windup, dmg: C.dmg,
+    state: 'move', pst: '', t: 0, flash: 0, kx: 0, kz: 0, yaw: +a[3] || 0, tx: +a[1] || 0, tz: +a[2] || 0, tyaw: +a[3] || 0, walk: rnd(0, 6) };
+  const ty = String(a[8] || 'kilic');
+  if (!boss && ['mizrak', 'kalkanli', 'suvari'].indexOf(ty) >= 0) applyType(e, ty); else e.type = 'kilic';
+  e.maxHp = Math.max(1, +a[9] || e.maxHp);
+  enemies.push(e);
+  return e;
+}
+function coopSnap(m) {
+  if (coop !== 'guest' || !Array.isArray(m.l)) return;
+  if (Number.isFinite(m.L)) level = clamp(m.L | 0, 1, 999);
+  if (Number.isFinite(m.r)) round = clamp(m.r | 0, 1, 3);
+  const seen = {};
+  for (const a of m.l.slice(0, 40)) {
+    if (!Array.isArray(a) || a.length < 6) continue;
+    seen[a[0]] = 1;
+    let e = null; for (const x of enemies) if (x.id === a[0]) { e = x; break; }
+    if (!e) e = coopMakeEnemy(a);
+    e.tx = +a[1] || 0; e.tz = +a[2] || 0; e.tyaw = +a[3] || 0;
+    const ns = ST[a[4] | 0] || 'move';
+    e.hp = +a[5];
+    if (e.state !== 'dead') {
+      if (ns === 'dead') { e.state = 'dead'; e.t = 0; kills++; sfx.die(); earn(e.boss ? 50 : 10); }
+      else { if (ns === 'stagger' && e.state !== 'stagger') e.flash = 1; e.state = ns; }
+    }
+  }
+  for (const e of enemies) if (!seen[e.id] && !e.gone) { scene.remove(e.g); e.gone = true; }
+}
+function coopGuestUpdate(dt) {
+  for (const e of enemies) {
+    if (e.gone) continue;
+    const g = e.g;
+    e.flash = Math.max(0, e.flash - dt * 5);
+    for (const mt of e.mats) mt.emissive.setRGB(e.flash * 0.7, e.flash * 0.25, e.flash * 0.15);
+    if (e.pst !== e.state) { e.pst = e.state; e.t = 0; }
+    e.t += dt;
+    if (e.state === 'dead') {
+      g.rotation.x = -1.5 * easeOut(clamp(e.t / 0.55, 0, 1)); g.position.y = -Math.max(0, e.t - 2.5) * 0.5;
+      if (e.t > 4) { scene.remove(g); e.gone = true; }
+      continue;
+    }
+    const k = Math.min(1, dt * 12), ox = g.position.x, oz = g.position.z;
+    g.position.x += (e.tx - g.position.x) * k; g.position.z += (e.tz - g.position.z) * k;
+    e.yaw = angleLerp(e.yaw, e.tyaw, Math.min(1, dt * 10)); g.rotation.y = e.yaw;
+    const sp = Math.hypot(g.position.x - ox, g.position.z - oz) / Math.max(dt, 0.001), amp = clamp(sp / 2.5, 0, 1);
+    e.walk += dt * Math.min(sp, 5) * 2.2;
+    e.legL.rotation.x = Math.sin(e.walk) * 0.7 * amp; e.legR.rotation.x = -Math.sin(e.walk) * 0.7 * amp;
+    let ar = -0.55;
+    if (e.state === 'windup') ar = lerp(-0.55, -2.7, easeOut(clamp(e.t / e.windup, 0, 1)));
+    else if (e.state === 'strike') ar = lerp(-2.7, -0.35, clamp(e.t / 0.12, 0, 1));
+    else if (e.state === 'recover') ar = lerp(-0.35, -0.55, clamp(e.t / 0.5, 0, 1));
+    else if (e.state === 'stagger') ar = -2.2;
+    e.armR.rotation.x = ar;
+    if (e.state === 'windup') e.blade.emissive.setRGB(0.75, 0.12, 0.08); else e.blade.emissive.setRGB(e.flash * 0.7, e.flash * 0.25, e.flash * 0.15);
+    if (e.cape) e.cape.rotation.x = 0.08 + 0.3 * amp;
   }
 }
 
@@ -2072,7 +2253,7 @@ function updateChests(dt) {
   }
 }
 function toMenu() {
-  mpClose(); clearAllies(); clearSiege(); setRiding(false);
+  mpClose(); coop = ''; clearAllies(); clearSiege(); setRiding(false);
   for (const e of enemies) scene.remove(e.g);
   enemies.length = 0;
   clearChests();
@@ -2146,8 +2327,9 @@ function spawnRound() {
   for (const e of enemies) scene.remove(e.g);
   enemies.length = 0;
   phase = 'play';
+  if (coop === 'host') coopRoundStart();
   const C = levelCfg(level), boss = isBoss(level) && round === 3, B = boss ? bossOf(level) : null;
-  const bonusE = Math.floor(save.lv.army / 2);
+  const bonusE = Math.floor(save.lv.army / 2) + (coop ? 2 : 0);
   const total = boss ? 1 + Math.min(2 + Math.floor(level / 15), 4) + bonusE : Math.min(12, Math.max(2, C.n - 1 + (round - 1)) + bonusE);
   for (let i = 0; i < total; i++) {
     const isB = boss && i === 0;
@@ -2171,12 +2353,15 @@ function spawnRound() {
       state: 'wait', wait: isB ? 0 : i * 0.7, t: 0, cd: rnd(0.2, 0.8), stagger: 0.5, hitDone: false,
       yaw: yaw, strafe: Math.random() < 0.5 ? 1 : -1, walk: rnd(0, 6), flash: 0, kx: 0, kz: 0
     });
+    { const ne = enemies[enemies.length - 1]; ne.id = nextEid++; ne.ti = i; if (!isB) applyType(ne, pickType()); }
   }
-  spawnArchers(); clearProjectiles(); if (round === 1) spawnAllies(); else reviveAllies(); sfx.horn();
+  for (const ty of ['topcu', 'suvari', 'kalkanli', 'mizrak']) if (!seenHint[ty] && enemies.some((x) => x.type === ty)) { seenHint[ty] = 1; setTimeout(() => toast(TYPE_HINT[ty], 3200), 2400); break; }
+  spawnArchers(); clearProjectiles(); if (round === 1) { spawnAllies(); const hh = HEROES.find((x) => x.id === heroId()); if (hh) setTimeout(() => toast('Komutan ' + hh.name + ' yanında savaşıyor!', 2600), 1200); } else reviveAllies(); sfx.horn();
   if (boss) toast(B.name + ' karşında! Bölüm ' + level, 3200);
   else toast(level === 1 && round === 1 ? 'BÖLÜM 1. Düşman kılıcını kaldırınca KALKAN tuşunu tut.' : 'BÖLÜM ' + level + ' · ROUND ' + round + '/3', level === 1 && round === 1 ? 4200 : 2200);
 }
 function onLevelCleared() {
+  if (coop === 'host') { coopEnd(true); return; }
   phase = 'between'; betweenT = 1.4;
   const boss = isBoss(level);
   levelEm = (boss ? 3 : 1) + (aperk() === 'em' ? 1 : 0); levelBig = boss; levelOpened = false;
@@ -2208,6 +2393,7 @@ function resetGame() {
   applyUpgrades();
   P.pos.set(0, 0, 8); P.yaw = 0; P.pitch = 0; P.hp = maxHp; P.dead = false; P.deadT = 0;
   if (mode === 'mp' && !mpS.host) { P.pos.set(0, 0, -8); P.yaw = Math.PI; }
+  if (mode === 'cg') { P.pos.set(3, 0, 8); round = 1; }
   P.atkT = -1; P.cd = 0; P.blockAmt = 0; P.shake = 0; P.kick = 0; P.bob = 0;
   P.y = 0; P.vy = 0; P.dashT = 0; P.dashCd = 0;
   kills = 0; elapsed = 0; overT = -1; runCoins = 0; paused = false; phase = 'play';
@@ -2218,6 +2404,7 @@ function resetGame() {
     for (let i = 0; i < 3; i++) spawnChest();
     toast('60 saniyen var. Sandığa kılıçla vur ya da yanına git.', 4200);
   } else if (mode === 'mp') { toast('Düello! Rakibini yen.', 3000); }
+  else if (mode === 'cg') { toast('Takım savaşı! Arkadaşınla omuz omuza savaş.', 3500); }
   else { if (mode === 'battle' && campTarget && provOwner(campTarget) !== '') buildSiege(); startLevel(); }
 }
 function showOver(title, text, btn) {
@@ -2227,6 +2414,7 @@ function showOver(title, text, btn) {
   running = false;
 }
 function lose() {
+  if (coop) { if (coop === 'guest' || coopRemoteAlive()) { overT = 1; return; } coopEnd(false); return; }
   sfx.lose();
   if (mode === 'mp') { showOver('YENİLDİN', addr('düelloyu kaybettin.'), 'ANA MENÜ'); return; }
   if (mode === 'battle' && campTarget) {
@@ -2238,17 +2426,19 @@ function lose() {
 }
 function die() { P.dead = true; P.deadT = 0; overT = 1.3; sfx.lose(); }
 function startGame(m, lv) {
-  mode = m === 'chest' ? 'chest' : m === 'mp' ? 'mp' : 'battle';
+  coop = m === 'coop' ? 'host' : m === 'cg' ? 'guest' : '';
+  mode = m === 'chest' ? 'chest' : m === 'mp' ? 'mp' : m === 'cg' ? 'cg' : 'battle';
   initAudio();
   if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) { /* ignore */ } }
   level = mode === 'battle' ? (lv ? Math.max(1, lv) : clamp(selLevel, 1, save.level)) : 1;
-  if (mode !== 'battle') campTarget = null;
+  if (mode !== 'battle' || coop) campTarget = null;
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (err) { /* ignore */ }
   resetGame();
   musicStart(mode === 'battle' && isBoss(level) ? 'boss' : 'battle');
-  $('bowBtn').hidden = !(save.abil.bow && mode === 'battle'); $('horseBtn').hidden = !(save.abil.horse && mode === 'battle');
-  armyHold = false; $('armyBtn').textContent = 'İLERİ'; $('armyBtn').classList.remove('on'); $('armyBtn').hidden = mode !== 'battle';
-  setWeather(mode === 'battle' ? null : 'gece');
+  ulti = 0; ultiShown = -1; ultiMul = (save.abil.mehter ? 1.2 : 1) * (heroId() === 'yavuz' ? 1.6 : 1); $('ultiBtn').hidden = mode !== 'battle' || !!coop;
+  $('bowBtn').hidden = !(save.abil.bow && mode === 'battle' && !coop); $('horseBtn').hidden = !(save.abil.horse && mode === 'battle' && !coop);
+  armyHold = false; $('armyBtn').textContent = 'İLERİ'; $('armyBtn').classList.remove('on'); $('armyBtn').hidden = mode !== 'battle' || !!coop;
+  setWeather(mode === 'battle' || mode === 'cg' ? null : 'gece');
   show(null); refreshCoins();
   $('hud').hidden = false; $('pad').hidden = false; $('cross').hidden = false;
   menu = false; running = true;
@@ -2314,11 +2504,11 @@ function fireArrow(list, mat, ox, oy, oz, dx, dy, dz, spd, dmg) {
   scene.add(m); list.push({ m: m, x: ox, y: oy, z: oz, vx: dx * spd, vy: dy * spd, vz: dz * spd, life: 2.2, dmg: dmg });
 }
 function tryBow() {
-  if (!running || paused || P.dead || !save.abil.bow || bowCd > 0 || mode !== 'battle') return;
-  bowCd = 1.2;
+  if (!running || paused || P.dead || !save.abil.bow || bowCd > 0 || mode !== 'battle' || coop) return;
+  bowCd = heroId() === 'barbaros' ? 0.85 : 1.2;
   const cp = Math.cos(P.pitch), eyeY = 1.7 + 0.12 * save.lv.boy + P.y - 0.15 + (riding ? 0.55 : 0);
   const dx = -Math.sin(P.yaw) * cp, dy = Math.sin(P.pitch), dz = -Math.cos(P.yaw) * cp;
-  fireArrow(arrowsP, arrowMP, P.pos.x + dx * 0.8, eyeY, P.pos.z + dz * 0.8, dx, dy, dz, 34, 2);
+  fireArrow(arrowsP, arrowMP, P.pos.x + dx * 0.8, eyeY, P.pos.z + dz * 0.8, dx, dy, dz, 34, heroId() === 'barbaros' ? 3 : 2);
   tone(520, 'triangle', 0.12, 0.2, -320); noise(0.1, 0.12, 'highpass', 3000, 1500);
 }
 function setRiding(on) {
@@ -2326,7 +2516,7 @@ function setRiding(on) {
   const b = $('horseBtn'); b.classList.toggle('on', on);
 }
 function toggleRide() {
-  if (!running || paused || P.dead || !save.abil.horse || mode !== 'battle') return;
+  if (!running || paused || P.dead || !save.abil.horse || mode !== 'battle' || coop) return;
   setRiding(!riding); toast(riding ? 'Ata bindin!' : 'Attan indin', 900); tone(160, 'triangle', 0.2, 0.2, 80);
 }
 function updateProjectiles(dt) {
@@ -2378,8 +2568,8 @@ function updateArcher(e, dt) {
   else if (!P.dead) {
     if (e.aim > 0) {
       e.aim -= dt; e.armR.rotation.x = -1.7; e.blade.emissive.setRGB(0.75, 0.12, 0.08);
-      if (e.aim <= 0) { fireEnemyArrow(e); e.cd = rnd(2.4, 3.6); e.blade.emissive.setRGB(0, 0, 0); }
-    } else { e.cd -= dt; e.armR.rotation.x = -0.55; if (e.cd <= 0) e.aim = 0.9; }
+      if (e.aim <= 0) { if (e.cannon) { fireCannon(e); e.cd = rnd(4.5, 6.5); } else { fireEnemyArrow(e); e.cd = rnd(2.4, 3.6); } e.blade.emissive.setRGB(0, 0, 0); }
+    } else { e.cd -= dt; e.armR.rotation.x = -0.55; if (e.cd <= 0) e.aim = e.cannon ? 1.3 : 0.9; }
   }
   e.legL.rotation.x = 0; e.legR.rotation.x = 0;
 }
@@ -2401,12 +2591,15 @@ function spawnArchers() {
   }
 }
 function hitGate() {
-  gate.hp -= save.skin === 'ejder' ? 2 : 1; gate.shake = 1; sfx.hit(); shake(0.5);
+  gate.hp -= ((save.skin === 'ejder' || save.skin === 'balta') ? 2 : 1) * (heroId() === 'fatih' ? 2 : 1); gate.shake = 1; sfx.hit(); shake(0.5);
   burst(gate.x + rnd(-1.5, 1.5), 1.8, gate.z + 1, 14, 3.5);
   if (gate.hp <= 0) { gate.fall = 0; toast('KAPI YIKILDI!', 1600); noise(0.8, 0.5, 'lowpass', 600, 80); onLevelCleared(); }
 }
 function updateSiege(dt) {
-  if (!siege) return;
+  if (siege) updateSiegeProps(dt);
+  updateRocks(dt);
+}
+function updateSiegeProps(dt) {
   if (gate) {
     if (gate.active && gate.hp > 0) gate.gm.emissive.setRGB(0.25 + 0.15 * Math.sin(time * 6), 0.1, 0);
     else gate.gm.emissive.setRGB(0, 0, 0);
@@ -2428,6 +2621,8 @@ function updateSiege(dt) {
       }
     }
   }
+}
+function updateRocks(dt) {
   for (let i = rocks.length - 1; i >= 0; i--) {
     const r = rocks[i]; r.t += dt; const k = clamp(r.t / r.dur, 0, 1);
     r.m.position.set(lerp(r.sx, r.tx, k), 1 + 9 * Math.sin(Math.PI * k), lerp(r.sz, r.tz, k));
@@ -2465,6 +2660,71 @@ function updateRide(dt, moveMag) {
     }
   }
 }
+let ulti = 0, ultiMul = 1, ultiShown = -1;
+const seenHint = {};
+function ultiGain(n) { if (mode !== 'battle' || P.dead) return; ulti = Math.min(100, ulti + n * ultiMul); }
+function updateUltiUI() {
+  const v = Math.floor(ulti); if (v === ultiShown) return; ultiShown = v;
+  const b = $('ultiBtn'); b.classList.toggle('ready', v >= 100);
+  b.style.background = v >= 100 ? '' : 'linear-gradient(to top, rgba(201,162,75,.55) ' + v + '%, rgba(20,14,10,.55) ' + v + '%)';
+  b.textContent = v >= 100 ? 'ULTİ!' : v + '%';
+}
+function castUlti() {
+  if (ulti < 100 || !running || paused || P.dead || mode !== 'battle' || coop) return;
+  ulti = 0; ultiShown = -1;
+  for (const e of enemies) {
+    if (e.state === 'dead') continue;
+    const dx = e.g.position.x - P.pos.x, dz = e.g.position.z - P.pos.z, d = Math.max(0.001, Math.hypot(dx, dz));
+    if (d > 16) continue;
+    allyDeal(e, e.boss ? 6 : 5);
+    e.kx = dx / d * 14; e.kz = dz / d * 14;
+    if (e.state !== 'dead' && !e.boss) { e.state = 'stagger'; e.t = 0; e.stagger = 1.6; }
+  }
+  if (phase === 'gate' && gate && gate.hp > 0 && Math.hypot(gate.x - P.pos.x, gate.z - P.pos.z) < 14) { hitGate(); if (gate.hp > 0) hitGate(); if (gate.hp > 0) hitGate(); }
+  for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; burst(P.pos.x + Math.sin(a) * 2.2, 1.0, P.pos.z + Math.cos(a) * 2.2, 14, 6); }
+  tone(70, 'sawtooth', 0.7, 0.3, -30); noise(0.7, 0.4, 'lowpass', 900, 100); sfx.horn(); shake(1.6);
+  toast('FETİH DALGASI!', 1200);
+}
+function pickType() {
+  if (level < 2) return 'kilic';
+  const r = Math.random(), tc = enemies.filter((x) => x.type === 'topcu').length;
+  if (level >= 8 && tc < 2 && r < 0.12 && !coop) return 'topcu';
+  if (level >= 6 && r < 0.28) return 'suvari';
+  if (level >= 4 && r < 0.46) return 'kalkanli';
+  if (level >= 2 && r < 0.62) return 'mizrak';
+  return 'kilic';
+}
+const TYPE_HINT = { mizrak: 'Mızraklı asker! Menzili uzun, uzaktan vurur.', kalkanli: 'Kalkanlı asker! Siper tutarken kılıç işlemez.', suvari: 'Süvari! Çok hızlı ve sert vurur.', topcu: 'Topçu! Kırmızı halkadan kaç.' };
+function applyType(e, type) {
+  e.type = type; if (type === 'kilic') return;
+  const mk = (geo, col, sh) => new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ color: col, shininess: sh || 40 }));
+  if (type === 'mizrak') {
+    e.range *= 1.55; e.windup *= 1.15; e.speed *= 0.95;
+    const shaft = mk(new THREE.CylinderGeometry(0.025, 0.025, 1.9, 6), 0x5a3a1c); shaft.position.set(0, -1.55, 0); e.armR.add(shaft);
+    const tip = mk(new THREE.ConeGeometry(0.06, 0.3, 6), 0xd5dce3, 100); tip.position.set(0, -2.65, 0); tip.rotation.x = Math.PI; e.armR.add(tip);
+  } else if (type === 'kalkanli') {
+    e.hp = Math.round(e.hp * 1.6); e.maxHp = e.hp; e.speed *= 0.85; e.shield = true;
+    const sh = mk(new THREE.CylinderGeometry(0.46, 0.46, 0.07, 14), 0x7a1f1a); sh.rotation.x = Math.PI / 2; sh.position.set(-0.38, 1.25, 0.5); e.g.add(sh);
+    const boss = mk(new THREE.SphereGeometry(0.11, 8, 6), 0xc9a24b, 80); boss.position.set(-0.38, 1.25, 0.56); e.g.add(boss);
+  } else if (type === 'suvari') {
+    e.speed = Math.min(6, e.speed * 1.9); e.hp = Math.max(1, Math.round(e.hp * 0.8)); e.maxHp = e.hp; e.dmg = Math.round(e.dmg * 1.25); e.range *= 1.1;
+    const pole = mk(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 6), 0x5a3a1c); pole.position.set(0, 2.2, -0.35); e.g.add(pole);
+    const flag = mk(new THREE.BoxGeometry(0.42, 0.28, 0.02), 0xb3261e); flag.position.set(0.22, 2.75, -0.35); e.g.add(flag);
+  } else if (type === 'topcu') {
+    e.archer = true; e.cannon = true; e.speed = 0; e.aim = 0; e.cd = rnd(2, 4); e.hp = Math.round(e.hp * 1.2); e.maxHp = e.hp; e.state = 'move'; e.wait = 0;
+    let x = 0, z = 0, tries = 0;
+    do { const a = rnd(0, TAU); x = Math.sin(a) * (ARENA_R - 1.6); z = Math.cos(a) * (ARENA_R - 1.6); tries++; } while (Math.hypot(x - P.pos.x, z - P.pos.z) < 14 && tries < 40);
+    e.g.position.set(x, 0, z); e.g.scale.set(1.12, 1.12, 1.12);
+    const bar = mk(new THREE.CylinderGeometry(0.15, 0.2, 1.1, 10), 0x2a2a30, 60); bar.rotation.x = Math.PI / 2; bar.position.set(0.3, 1.45, 0.55); e.g.add(bar);
+  }
+}
+function fireCannon(e) {
+  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xff3322, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(P.pos.x, 0.06, P.pos.z); scene.add(ring);
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), rockM); m.position.set(e.g.position.x, 2, e.g.position.z); scene.add(m);
+  rocks.push({ m: m, ring: ring, t: 0, dur: 1.5, sx: e.g.position.x, sz: e.g.position.z, tx: P.pos.x, tz: P.pos.z });
+  noise(0.5, 0.4, 'lowpass', 700, 120); tone(90, 'sawtooth', 0.25, 0.25, -40);
+}
 function playerStrike() {
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
   let any = false;
@@ -2478,10 +2738,11 @@ function playerStrike() {
   if (phase === 'gate' && gate && gate.hp > 0 && Math.hypot(gate.x - P.pos.x, gate.z - P.pos.z) < R + 2.6) { hitGate(); any = true; }
   const cc = 0.08 * save.lv.power + (aperk() === 'crit' ? 0.1 : 0);
   const dealt = (e, dmg, kx, kz) => {
+    if (mode === 'cg') { mpSend({ t: 'h', id: e.id, d: dmg, kx: kx, kz: kz }); e.flash = 1; burst(e.g.position.x - kx * 0.4, 1.4, e.g.position.z - kz * 0.4, 12, 3.5); return; }
     e.hp -= dmg; e.flash = 1; e.kx = kx * 5; e.kz = kz * 5;
     burst(e.g.position.x - kx * 0.4, 1.4, e.g.position.z - kz * 0.4, 12, 3.5);
     if (e.hp <= 0) { if (e.state !== 'dead') { e.state = 'dead'; e.t = 0; kills++; bump('kills'); if (e.boss) bump('boss'); sfx.die(); earn(e.boss ? 50 : 10); streakKill(); } }
-    else if (!(e.boss && (e.state === 'windup' || e.state === 'strike'))) { e.state = 'stagger'; e.t = 0; e.stagger = (e.boss ? 0.2 : 0.5) * (save.skin === 'su' ? 2.2 : 1); }
+    else if (!(e.boss && (e.state === 'windup' || e.state === 'strike'))) { e.state = 'stagger'; e.t = 0; e.stagger = (e.boss ? 0.2 : 0.5) * (save.skin === 'su' ? 2.2 : 1) * (save.skin === 'gurz' ? 2.5 : 1); }
   };
   const chained = [];
   for (const e of enemies) {
@@ -2492,10 +2753,12 @@ function playerStrike() {
     let dmg = 1;
     if (Math.random() < cc) dmg *= 2;
     if (save.skin === 'ejder') dmg *= 2;
+    if (save.skin === 'balta') dmg *= 2;
     if (save.skin === 'fetih' && e.boss) dmg *= 2;
+    if (e.shield && (e.state === 'move' || e.state === 'wait') && dmg < 2 && save.skin !== 'gurz') { e.kx = dx / d * 2; e.kz = dz / d * 2; sfx.clank(); burst(e.g.position.x - dx / d * 0.5, 1.4, e.g.position.z - dz / d * 0.5, 8, 2.5); if (!seenHint.shield) { seenHint.shield = 1; toast('Kalkanlı siper tutuyor! Saldırırken ya da siperle sersemlettikten sonra vur.', 3000); } continue; }
     if (save.skin === 'ates' && Math.random() < 0.25) dmg += 1;
     if (save.skin === 'kan') P.hp = Math.min(maxHp, P.hp + 4);
-    dealt(e, dmg, dx / d, dz / d);
+    dealt(e, dmg, dx / d, dz / d); ultiGain(5);
     if (save.skin === 'yildirim') chained.push(e);
   }
   for (const src of chained) {
@@ -2511,12 +2774,12 @@ function enemyHit(e, dist) {
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
   const ex = (e.g.position.x - P.pos.x) / dist, ez = (e.g.position.z - P.pos.z) / dist;
   if (P.blockAmt > 0.55 && fx * ex + fz * ez > blockDot) {
-    sfx.clank(); P.kick = 1; shake(0.5); bump('blocks');
+    sfx.clank(); P.kick = 1; shake(0.5); bump('blocks'); ultiGain(8);
     burst(P.pos.x + fx * 0.9, 1.4, P.pos.z + fz * 0.9, 16, 3.2);
     e.state = 'stagger'; e.t = 0; e.stagger = 0.9 + 0.25 * save.lv.shield;
   } else {
     P.hp = Math.max(0, P.hp - hurtAmount(e.dmg));
-    sfx.hurt(); hurtFlash(); shake(1);
+    sfx.hurt(); hurtFlash(); shake(1); ultiGain(3);
     if (aperk() === 'thorn') { e.state = 'stagger'; e.t = 0; e.stagger = 0.7; }
     if (P.hp <= 0) die();
   }
@@ -2537,25 +2800,32 @@ function reviveAllies() {
 }
 function spawnAllies() {
   clearAllies();
-  if (mode !== 'battle') return;
-  const n = save.lv.army, fl = FACLOOK[save.fac] || FACLOOK.osman, look = save.fac && save.fac !== 'osman' ? save.fac : null;
+  if (mode !== 'battle' || coop) return;
+  const hid = heroId(), hd = hid && HEROES.find((x) => x.id === hid), n = save.lv.army + (hd ? 1 : 0), fl = FACLOOK[save.fac] || FACLOOK.osman, look = save.fac && save.fac !== 'osman' ? save.fac : null;
   const bx = Math.sin(P.yaw), bz = Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   for (let i = 0; i < n; i++) {
-    const parts = makeEnemy(fl.tints[i % fl.tints.length], i % 2, fl.accent, look);
+    const isH = !!hd && i === n - 1;
+    const parts = isH ? makeEnemy(hd.tint, 2, hd.accent) : makeEnemy(fl.tints[i % fl.tints.length], i % 2, fl.accent, look);
     const off = (i - (n - 1) / 2) * 1.6, back = 3 + (i % 2) * 1.3;
     parts.g.position.set(P.pos.x + bx * back + rx * off, 0, P.pos.z + bz * back + rz * off);
     parts.g.rotation.y = P.yaw + Math.PI; scene.add(parts.g);
-    const hp = Math.round((38 + 4 * Math.min(level, 12)) * (1 + 0.2 * save.lv.armyhp));
+    if (isH) {
+      parts.g.scale.set(1.15, 1.15, 1.15);
+      const plume = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.5, 8), new THREE.MeshPhongMaterial({ color: hd.accent, shininess: 80 })); plume.position.set(0, 2.3, 0); parts.g.add(plume);
+    }
+    const hp = isH ? Math.round((38 + 4 * Math.min(level, 12)) * 3 * (1 + 0.2 * save.lv.armyhp)) : Math.round((38 + 4 * Math.min(level, 12)) * (1 + 0.2 * save.lv.armyhp) * (hid === 'osman' ? 1.25 : 1));
     allies.push({ g: parts.g, mats: parts.mats, blade: parts.blade, legL: parts.legL, legR: parts.legR, armR: parts.armR, armL: parts.armL, cape: parts.cape, hp: hp, maxHp: hp,
-      state: 'move', t: 0, cd: rnd(0.3, 1), speed: 3.4, yaw: P.yaw + Math.PI, walk: rnd(0, 6), flash: 0, slot: i, hitDone: false });
+      state: 'move', t: 0, cd: rnd(0.3, 1), speed: isH ? 3.9 : 3.4, yaw: P.yaw + Math.PI, walk: rnd(0, 6), flash: 0, slot: i, hitDone: false, hero: isH });
   }
 }
 function allyDeal(e, dmg) {
+  if (e.shield && e.state === 'move' && (dmg || 1) < 2 && Math.random() < 0.6) { sfx.clank(); return; }
   e.hp -= dmg || 1; e.flash = 1; sfx.hit();
   if (e.hp <= 0) { if (e.state !== 'dead') { e.state = 'dead'; e.t = 0; kills++; bump('kills'); if (e.boss) bump('boss'); sfx.die(); earn(e.boss ? 50 : 10); streakKill(); } }
   else if (!(e.boss && (e.state === 'windup' || e.state === 'strike'))) { e.state = 'stagger'; e.t = 0; e.stagger = e.boss ? 0.15 : 0.4; }
 }
 function allyHurt(a, dmg) {
+  if (a.remote) { if (coopSrc) mpSend({ t: 'hurt', d: dmg, x: coopSrc.g.position.x, z: coopSrc.g.position.z, id: coopSrc.id }); return; }
   if (a.state === 'dead') return;
   a.hp -= dmg * Math.max(0.3, 1 - 0.08 * save.lv.armygear); a.flash = 1; sfx.hurt();
   if (a.hp <= 0) { a.state = 'dead'; a.t = 0; sfx.die(); toast('Bir askerin düştü', 900); }
@@ -2578,9 +2848,9 @@ function updateAlly(a, dt) {
     } else if (a.state === 'windup') { a.t += dt; if (a.t >= 0.45) { a.state = 'strike'; a.t = 0; a.hitDone = false; } }
     else if (a.state === 'strike') {
       a.t += dt;
-      if (!a.hitDone && a.t >= 0.08) { a.hitDone = true; if (te.state !== 'dead' && td < 2.6) allyDeal(te, Math.random() < 0.15 * save.lv.armydmg ? 2 : 1); }
+      if (!a.hitDone && a.t >= 0.08) { a.hitDone = true; if (te.state !== 'dead' && td < 2.6) allyDeal(te, a.hero ? (heroId() === 'fatih' ? 3 : 2) : Math.random() < 0.15 * save.lv.armydmg ? 2 : 1); }
       if (a.t >= 0.2) { a.state = 'recover'; a.t = 0; }
-    } else if (a.state === 'recover') { a.t += dt; if (a.t >= 0.4) { a.state = 'move'; a.cd = rnd(0.9, 1.5); } }
+    } else if (a.state === 'recover') { a.t += dt; if (a.t >= 0.4) { a.state = 'move'; a.cd = rnd(0.9, 1.5) * (save.abil.mehter ? 0.75 : 1); } }
   } else {
     a.state = 'move';
     const n = allies.length, off = (a.slot - (n - 1) / 2) * 1.6, back = 3 + (a.slot % 2) * 1.3;
@@ -2623,13 +2893,15 @@ function updateEnemy(e, dt) {
 
   let tgt = null, tx = P.pos.x, tz = P.pos.z;
   { let best = Math.hypot(tx - g.position.x, tz - g.position.z) - 0.6; for (const a of allies) { if (a.state === 'dead') continue; const d = Math.hypot(a.g.position.x - g.position.x, a.g.position.z - g.position.z); if (d < best && d < 7) { best = d; tgt = a; tx = a.g.position.x; tz = a.g.position.z; } } }
+  coopSrc = e;
+  if (coop === 'host' && !tgt && coopRemoteAlive()) { const rr = mpS.remote, rd = Math.hypot(rr.x - g.position.x, rr.z - g.position.z), pd0 = P.dead ? 1e9 : Math.hypot(P.pos.x - g.position.x, P.pos.z - g.position.z); if (rd < pd0 - 0.4) { tgt = COOP_PROXY; tx = rr.x; tz = rr.z; } }
   const dx = tx - g.position.x, dz = tz - g.position.z;
   const dist = Math.max(0.001, Math.hypot(dx, dz)), nx = dx / dist, nz = dz / dist;
   e.yaw = angleLerp(e.yaw, Math.atan2(dx, dz), Math.min(1, dt * (e.state === 'strike' ? 2 : 7)));
   g.rotation.y = e.yaw;
   let moving = 0;
 
-  if (!P.dead) {
+  if (!P.dead || tgt) {
     e.cd -= dt;
     switch (e.state) {
       case 'wait':
@@ -2718,6 +2990,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyQ') tryDash();
   if (e.code === 'KeyR' && running && mode === 'battle') setArmy(!armyHold);
   if (e.code === 'KeyF') tryBow();
+  if (e.code === 'KeyV') castUlti();
   if (e.code === 'KeyH') toggleRide();
   if (e.code.indexOf('Arrow') === 0) e.preventDefault();
 });
@@ -2799,9 +3072,10 @@ $('mapBack').addEventListener('click', toMenu);
 $('mapReset').addEventListener('click', () => { if (!resetArm) { resetArm = true; renderMap(); return; } save.fac = ''; save.map = {}; save.news = []; persist(); toMenu(); });
 $('mpBtn').addEventListener('click', () => { mpClose(); $('mpCodeShow').textContent = '----'; mpStatus(window.Peer ? 'Bir oda kur ya da arkadaşının kodunu yaz.' : 'Çok oyunculu bu sayfada çalışmıyor. Oyunu kendi sitenden aç.'); show('mpPanel'); });
 $('mpHost').addEventListener('click', mpHostRoom);
+$('mpKind').addEventListener('click', () => { mpKind = mpKind === 'duel' ? 'coop' : 'duel'; $('mpKind').textContent = mpKind === 'duel' ? 'MOD: DÜELLO' : 'MOD: TAKIM (ORTAK SAVAŞ)'; mpStatus(mpKind === 'duel' ? 'Düello: birbirinizle dövüşün. Mod seçimini oda kuran yapar.' : 'Takım: omuz omuza düşman dalgalarına karşı savaşın. Mod seçimini oda kuran yapar.'); });
 $('mpJoin').addEventListener('click', mpJoinRoom);
 $('mpBack').addEventListener('click', () => { mpClose(); show('start'); });
-$('againBtn').addEventListener('click', () => { if (mode === 'mp') toMenu(); else if (mode === 'battle' && campTarget) openMap(); else startGame(mode, mode === 'battle' ? level : 1); });
+$('againBtn').addEventListener('click', () => { if (mode === 'mp' || coop) toMenu(); else if (mode === 'battle' && campTarget) openMap(); else startGame(mode, mode === 'battle' ? level : 1); });
 $('shopBtn').addEventListener('click', () => { shopFrom = 'start'; renderShop(); show('shop'); });
 $('overShop').addEventListener('click', () => { shopFrom = 'over'; renderShop(); show('shop'); });
 $('overMenu').addEventListener('click', toMenu);
@@ -2881,6 +3155,7 @@ function bindHold(btn, fn) {
   ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => btn.addEventListener(n, () => btn.classList.remove('on')));
 }
 $('armyBtn').addEventListener('click', () => setArmy(!armyHold));
+bindHold($('ultiBtn'), castUlti);
 bindHold($('bowBtn'), tryBow);
 $('horseBtn').addEventListener('click', toggleRide);
 bindHold($('jumpBtn'), tryJump); bindHold($('dashBtn'), tryDash);
@@ -2948,7 +3223,7 @@ function update(dt) {
       if (keys.ArrowDown) P.pitch = clamp(P.pitch - 1.2 * dt, -0.6, 0.6);
       const wantBlock = (inputBlock || keys.ShiftLeft || keys.ShiftRight || keys.KeyK) && P.atkT < 0 && !riding;
       P.blockAmt += ((wantBlock ? 1 : 0) - P.blockAmt) * Math.min(1, dt * 12);
-      const speed = 4.4 * (P.blockAmt > 0.5 ? 0.55 : 1) * (P.atkT >= 0 ? 0.75 : 1) * (1 + 0.06 * save.lv.speed) * (aperk() === 'speed' ? 1.08 : 1) * (save.skin === 'golge' ? 1.12 : 1) * (riding ? 1.9 : 1);
+      const speed = 4.4 * (P.blockAmt > 0.5 ? 0.55 : 1) * (P.atkT >= 0 ? 0.75 : 1) * (1 + 0.06 * save.lv.speed) * (aperk() === 'speed' ? 1.08 : 1) * (save.skin === 'golge' ? 1.12 : 1) * (riding ? 1.9 : 1) * (save.abil.mehter && mode === 'battle' ? 1.06 : 1);
       const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
       P.pos.x += (fx * iy + rx * ix) * speed * dt;
       P.pos.z += (fz * iy + rz * ix) * speed * dt;
@@ -2968,10 +3243,10 @@ function update(dt) {
       P.deadT += dt; P.blockAmt *= 0.9;
       overT -= dt; if (overT <= 0 && running) lose();
     }
-    for (const e of enemies) updateEnemy(e, dt);
-    if (mode === 'battle') { updateProjectiles(dt); updateSiege(dt); }
+    if (mode === 'cg') coopGuestUpdate(dt); else for (const e of enemies) updateEnemy(e, dt);
+    if (mode === 'battle') { updateProjectiles(dt); updateSiege(dt); updateUltiUI(); }
     if (mode === 'battle') for (const a of allies) updateAlly(a, dt);
-    if (mode === 'mp') mpUpdate(dt);
+    if (mode === 'mp' || coop) { mpUpdate(dt); if (coop === 'host') coopHostUpdate(dt); }
     for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].gone) enemies.splice(i, 1);
     /* separation and bounds */
     for (let i = 0; i < enemies.length; i++) {
@@ -2983,6 +3258,7 @@ function update(dt) {
         const dx = b.g.position.x - a.g.position.x, dz = b.g.position.z - a.g.position.z, d = Math.hypot(dx, dz);
         if (d < 0.95 && d > 0.001) { const push = (0.95 - d) * 0.5; a.g.position.x -= dx / d * push; a.g.position.z -= dz / d * push; b.g.position.x += dx / d * push; b.g.position.z += dz / d * push; }
       }
+      if (mode === 'cg') continue;
       const px = a.g.position.x - P.pos.x, pz = a.g.position.z - P.pos.z, pd = Math.hypot(px, pz);
       if (pd < 1.1 && pd > 0.001) { a.g.position.x += px / pd * (1.1 - pd); a.g.position.z += pz / pd * (1.1 - pd); }
       const r = Math.hypot(a.g.position.x, a.g.position.z);
@@ -2992,7 +3268,7 @@ function update(dt) {
     if (pr > ARENA_R - 0.6) { P.pos.x *= (ARENA_R - 0.6) / pr; P.pos.z *= (ARENA_R - 0.6) / pr; }
 
     /* level flow */
-    if (!P.dead && mode === 'battle') {
+    if ((!P.dead || coopRemoteAlive()) && mode === 'battle') {
       if (phase === 'play' && enemies.length > 0 && aliveCount() === 0) {
         if (round < 3) { phase = 'roundwait'; betweenT = 1.6; toast('Round ' + round + ' bitti', 1400); sfx.coin(); }
         else if (siege && gate && gate.hp <= 0 && gate.fall < 0) { phase = 'gate'; gate.hp = gate.maxHp; gate.active = true; toast('KAPIYI KIR! Kılıçla kapıya vur.', 3000); sfx.horn(); }
@@ -3015,7 +3291,7 @@ function update(dt) {
       hudEls.waveTxt.textContent = 'DÜELLO'; hudEls.foeTxt.textContent = 'Rakip: ' + (mpS.remote ? mpS.remote.name : '...');
     } else {
       hudEls.waveTxt.textContent = 'BÖLÜM ' + level + ' · ROUND ' + round + '/3';
-      hudEls.foeTxt.textContent = 'Düşman: ' + aliveCount() + ' · Ordu: ' + allies.filter((x) => x.state !== 'dead').length;
+      hudEls.foeTxt.textContent = 'Düşman: ' + aliveCount() + (coop ? ' · Takım: ' + (mpS.remote ? mpS.remote.name : '...') : ' · Ordu: ' + allies.filter((x) => x.state !== 'dead').length);
     }
   }
 
