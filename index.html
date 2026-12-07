@@ -273,6 +273,59 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
   .chestwrap { width: min(190px, 44vh); }
   .chestbox.sm .chestwrap { width: min(150px, 34vh); }
 }
+
+/* ---- arayüz cilası ---- */
+:root { --gold-hi: #e8c777; --gold-lo: #8d6a22; }
+.overlay { background: radial-gradient(ellipse at 50% 35%, rgba(60,28,20,.45), rgba(10,7,6,.94) 75%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.card { position: relative; border: 1px solid var(--gold-lo); border-radius: 6px;
+  background: linear-gradient(180deg, rgba(34,24,20,.92), rgba(14,10,9,.94));
+  box-shadow: 0 0 0 3px rgba(10,7,6,.9), 0 0 0 4px rgba(201,162,75,.45), 0 18px 50px rgba(0,0,0,.65), inset 0 0 40px rgba(201,162,75,.06); }
+.card::before, .card::after { content: ''; position: absolute; top: 8px; width: 14px; height: 14px; border-top: 2px solid var(--gold); pointer-events: none; }
+.card::before { left: 8px; border-left: 2px solid var(--gold); }
+.card::after { right: 8px; border-right: 2px solid var(--gold); }
+h1 { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
+.rule { height: 2px; background: linear-gradient(90deg, transparent, var(--gold-lo), var(--gold-hi), var(--gold-lo), transparent); position: relative; }
+.rule::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--ink); border: 1px solid var(--gold); transform: rotate(45deg); }
+.cta { border-radius: 4px; border: 1px solid var(--gold); background: linear-gradient(180deg, #cf3a30, #8e1b15); box-shadow: 0 3px 0 #5a0f0b, 0 6px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22); text-shadow: 0 1px 2px rgba(0,0,0,.6); transition: transform .08s, box-shadow .08s, filter .15s; }
+.cta:hover { background: linear-gradient(180deg, #e0463c, #a52019); filter: brightness(1.05); }
+.cta:active { transform: translateY(2px); box-shadow: 0 1px 0 #5a0f0b, 0 2px 8px rgba(0,0,0,.5); }
+.cta.alt { background: linear-gradient(180deg, rgba(40,30,26,.9), rgba(16,12,10,.9)); box-shadow: 0 3px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(201,162,75,.2); }
+.cta.alt:hover { background: linear-gradient(180deg, rgba(70,52,30,.9), rgba(30,22,14,.9)); }
+.item { border-radius: 4px; border: 1px solid rgba(201,162,75,.3); background: linear-gradient(180deg, rgba(30,22,18,.7), rgba(10,7,6,.6)); transition: border-color .15s, transform .1s; }
+.item:hover { border-color: rgba(232,199,119,.7); }
+.buy { border-radius: 4px; background: linear-gradient(180deg, #cf3a30, #8e1b15); border-color: var(--gold); box-shadow: 0 2px 0 #5a0f0b; }
+.tab { border-radius: 3px; }
+.tab[aria-selected="true"], .tab.on { background: linear-gradient(180deg, var(--gold), var(--gold-lo)); color: #1a120c; border-color: var(--gold-hi); }
+.pip { border-radius: 1px; } .pip.on { background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); box-shadow: 0 0 5px rgba(232,199,119,.5); }
+.bar { height: 12px; border-radius: 2px; border-color: var(--gold); box-shadow: 0 0 8px rgba(0,0,0,.6), inset 0 0 4px rgba(0,0,0,.8); }
+.bar i { background: linear-gradient(180deg, #ee5a4f, #a5201a 60%, #7a1511); box-shadow: 0 0 8px rgba(224,70,60,.55); }
+.wt { color: var(--gold-hi); text-shadow: 0 2px 8px #000, 0 0 12px rgba(201,162,75,.35); }
+.toast { border-radius: 4px; background: linear-gradient(180deg, rgba(30,22,18,.9), rgba(10,7,6,.85)); border-color: var(--gold); box-shadow: 0 6px 20px rgba(0,0,0,.55); }
+.snd { border-radius: 4px; }
+.act { background: radial-gradient(circle at 35% 30%, rgba(70,52,38,.75), rgba(14,10,8,.7)); border-color: var(--gold-hi); box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 12px rgba(201,162,75,.18); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.act.on { background: radial-gradient(circle at 35% 30%, #e0463c, #8e1b15); box-shadow: 0 0 18px rgba(224,70,60,.7); }
+.stick { background: radial-gradient(circle, rgba(18,14,12,.15), rgba(18,14,12,.4)); border-color: rgba(201,162,75,.5); }
+.knob { background: radial-gradient(circle at 35% 30%, #f2e6c8, #a8936a); box-shadow: 0 3px 8px rgba(0,0,0,.6); }
+.field input { border-radius: 4px; background: rgba(10,7,6,.8); }
+.field input:focus { border-color: var(--gold-hi); box-shadow: 0 0 0 2px rgba(201,162,75,.25); }
+@media (prefers-reduced-motion: no-preference) { .overlay:not([hidden]) .card { animation: cardIn .28s ease-out both; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---- arayüz cilası 2 ---- */
+.overlay::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+  background-image: radial-gradient(circle at 50% 50%, rgba(201,162,75,.10) 0 2px, transparent 3px), linear-gradient(45deg, rgba(201,162,75,.045) 25%, transparent 25% 75%, rgba(201,162,75,.045) 75%), linear-gradient(-45deg, rgba(201,162,75,.045) 25%, transparent 25% 75%, rgba(201,162,75,.045) 75%);
+  background-size: 30px 30px, 30px 30px, 30px 30px; }
+.card { z-index: 1; }
+#start h1::before { content: '✦  ✦  ✦'; display: block; font-size: 14px; letter-spacing: .5em; color: var(--gold-hi); -webkit-text-fill-color: var(--gold-hi); margin-bottom: 6px; filter: none; }
+.hud::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(92px + env(safe-area-inset-top, 0px)); pointer-events: none; background: linear-gradient(180deg, rgba(8,5,4,.78), rgba(8,5,4,0)); }
+.top { position: relative; }
+.exit { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(58px + env(safe-area-inset-top, 0px)); pointer-events: auto; z-index: 3; }
+.lbl { text-shadow: 0 1px 4px #000; }
+.coin b, .hp b { text-shadow: 0 1px 5px #000; }
+.cta:focus-visible { box-shadow: 0 0 0 3px rgba(232,199,119,.45); }
+.btns { gap: 12px; }
+.minimap { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(104px + env(safe-area-inset-top, 0px)); width: 112px; height: 112px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(10,7,6,.7), 0 6px 16px rgba(0,0,0,.6); pointer-events: none; background: #3a5a2a; }
+.market-btn { position: absolute; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); pointer-events: auto; z-index: 3; margin: 0; }
 </style>
 
 <div id="stage" lang="tr">
@@ -291,6 +344,9 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       <div class="wave"><div class="wt" id="waveTxt">BÖLÜM 1</div><div class="ws" id="foeTxt">Düşman: 3</div><div class="boss" id="bossBox" hidden><span id="bossName"></span><div class="bar"><i id="bossFill"></i></div></div></div>
       <button id="sndBtn" class="ctl snd" type="button" aria-pressed="true">Ses açık</button>
     </div>
+    <button id="exitBtn" class="ctl snd exit" type="button" hidden>ÇIKIŞ</button>
+    <canvas id="miniMap" class="minimap" width="140" height="140" hidden></canvas>
+    <button id="marketBtn" class="cta market-btn" type="button" hidden>PAZARA BAK</button>
   </div>
   <div id="toast" class="toast"></div>
   <div id="saveMark" class="savemark">✓ KAYDEDİLDİ</div>
@@ -322,6 +378,7 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       <div class="rule"></div>
       <div class="btns">
         <button id="startBtn" class="cta" type="button">OYUNA BAŞLA</button>
+        <button id="exploreBtn" class="cta alt" type="button">AÇIK DÜNYA (GEZ)</button>
         <button id="saveBtn" class="cta alt" type="button">KAYIT</button>
         <button id="installBtn" class="cta alt" type="button">İNDİR</button>
         <button id="questBtn" class="cta alt" type="button">GÖREVLER</button>
@@ -407,6 +464,16 @@ h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: c
       <div class="tabs" role="tablist"><button id="tabArmor" class="tab" type="button" role="tab" aria-selected="true">ZIRH</button><button id="tabGear" class="tab" type="button" role="tab" aria-selected="false">DONANIM</button><button id="tabSkin" class="tab" type="button" role="tab" aria-selected="false">KILIÇLAR</button><button id="tabAbil" class="tab" type="button" role="tab" aria-selected="false">ÖZELLİKLER</button><button id="tabHero" class="tab" type="button" role="tab" aria-selected="false">KOMUTAN</button><button id="tabChest" class="tab" type="button" role="tab" aria-selected="false">SANDIK</button></div>
       <div id="shopList" class="shoplist"></div>
       <button id="shopDone" class="cta" type="button">GERİ</button>
+    </div>
+  </div>
+
+  <div id="market" class="overlay" hidden>
+    <div class="card wide">
+      <h1>PAZAR</h1>
+      <p class="lead">Seyyar satıcıların malları ucuz ama ikinci el, yıpranmış. Her gün tezgâh değişir.</p>
+      <div class="coins"><span class="lbl">AKÇE</span><b id="mkCoins">0</b></div>
+      <div id="mkList" class="shoplist"></div>
+      <button id="mkDone" class="cta" type="button">GERİ</button>
     </div>
   </div>
 
@@ -548,11 +615,11 @@ function bossOf(L) { return BOSSES[(Math.floor(L / 5) - 1) % BOSSES.length]; }
 function levelCfg(L) {
   const k = L - 1;
   return {
-    n: Math.min(3 + Math.floor(k / 2), 8),
-    hp: 3 + Math.floor(k / 3),
-    speed: Math.min(4.2, 2.3 + 0.07 * k),
-    windup: Math.max(0.38, 0.75 - 0.02 * k),
-    dmg: Math.round(12 * (1 + 0.07 * k))
+    n: Math.min(2 + Math.floor(k / 2.5), 8),
+    hp: 2 + Math.floor(k / 3),
+    speed: Math.min(4.2, 1.8 + 0.09 * k),
+    windup: Math.max(0.38, 1.0 - 0.025 * k),
+    dmg: Math.round(8 * (1 + 0.08 * k))
   };
 }
 
@@ -853,6 +920,8 @@ vm.add(swordG);
 const wpSpear = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.34, 8), bladeMat); wpSpear.position.set(-0.235, 0.84, 0); wpSpear.rotation.z = 0.525; wpSpear.visible = false; swordG.add(wpSpear);
 const wpAxe = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.13, 0.022), bladeMat); wpAxe.position.set(-0.11, 0.62, 0); wpAxe.rotation.z = 0.525; wpAxe.visible = false; swordG.add(wpAxe);
 const wpMace = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), bladeMat); wpMace.position.set(-0.17, 0.73, 0); wpMace.visible = false; swordG.add(wpMace);
+const fullerMat = new THREE.MeshPhongMaterial({ color: 0x7e8a96, shininess: 60 });
+const gemMat = new THREE.MeshPhongMaterial({ color: 0xc0132a, emissive: 0x4a0508, shininess: 120, specular: 0xffffff });
 (function buildSword() {
   let x = 0, y = 0, ang = 0;
   const segs = 7, L = 0.105;
@@ -863,24 +932,38 @@ const wpMace = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), bladeMat);
     const m = new THREE.Mesh(geo, bladeMat);
     m.position.set(x, y, 0); m.rotation.z = ang;
     swordG.add(m);
+    const fl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.22, L + 0.004, 0.018), fullerMat); fl.geometry.translate(0, L / 2, 0); fl.position.set(x, y, 0); fl.rotation.z = ang; swordG.add(fl);
     x += -Math.sin(ang) * L; y += Math.cos(ang) * L; ang += 0.075;
   }
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.2, 8), leatherMat); handle.position.y = -0.1; swordG.add(handle);
   const guard = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.022, 0.03), hiltMat); guard.position.y = 0.004; swordG.add(guard);
   const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), hiltMat); pommel.position.y = -0.21; swordG.add(pommel);
+  for (const sx of [-0.088, 0.088]) { const qb = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), hiltMat); qb.position.set(sx, 0.004, 0); swordG.add(qb); }
+  const gem = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), gemMat); gem.position.set(0, 0.004, 0.02); swordG.add(gem);
+  const gem2 = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 6), gemMat); gem2.position.set(0, -0.21, 0.026); swordG.add(gem2);
+  for (const yy of [-0.06, -0.1, -0.14]) { const wr = new THREE.Mesh(new THREE.CylinderGeometry(0.0235, 0.0235, 0.012, 8), hiltMat); wr.position.y = yy; swordG.add(wr); }
   const glove = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), leatherMat); glove.scale.set(1, 1.25, 1); glove.position.y = -0.1; swordG.add(glove);
   const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.048, 0.65, 12), sleeveMat); sleeve.position.y = -0.52; swordG.add(sleeve);
   const bracer = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.05, 0.1, 12), bracerMat); bracer.position.y = -0.3; swordG.add(bracer);
 })();
 
 const shieldFace = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#8e1b15'; g.fillRect(0, 0, w, h);
+  const gr = g.createRadialGradient(w * 0.4, h * 0.38, 10, w / 2, h / 2, 130);
+  gr.addColorStop(0, '#c0342a'); gr.addColorStop(1, '#6e120e');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
   g.translate(w / 2, h / 2);
-  g.strokeStyle = '#c9a24b';
-  g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 118, 0, TAU); g.stroke();
-  g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 92, 0, TAU); g.stroke();
-  g.lineWidth = 4;
-  for (let i = 0; i < 16; i++) { const a = i * TAU / 16; g.beginPath(); g.moveTo(Math.cos(a) * 52, Math.sin(a) * 52); g.lineTo(Math.cos(a) * 88, Math.sin(a) * 88); g.stroke(); }
+  g.strokeStyle = '#e8c777'; g.fillStyle = '#e8c777';
+  g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 118, 0, TAU); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 104, 0, TAU); g.stroke();
+  for (let i = 0; i < 24; i++) { const a = i * TAU / 24; g.beginPath(); g.arc(Math.cos(a) * 111, Math.sin(a) * 111, 3, 0, TAU); g.fill(); }
+  g.lineWidth = 4; g.beginPath();
+  for (let i = 0; i < 16; i++) { const a = i * TAU / 16 - Math.PI / 2, r = i % 2 ? 40 : 86; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  g.closePath(); g.stroke();
+  g.fillStyle = 'rgba(232,199,119,0.9)';
+  g.beginPath(); g.arc(0, 0, 54, 0, TAU); g.fill();
+  g.fillStyle = '#7a1510'; g.beginPath(); g.arc(8, 0, 44, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(232,199,119,0.95)'; g.beginPath(); g.arc(-18, 0, 30, 0, TAU); g.fill();
+  g.fillStyle = '#7a1510'; g.beginPath(); g.arc(-8, 0, 28, 0, TAU); g.fill();
 });
 const shieldG = new THREE.Group();
 vm.add(shieldG);
@@ -900,8 +983,8 @@ vm.add(shieldG);
 const SW_REST = [0.30, -0.40, -0.62, -0.30, 0.15, 0.20];
 const SW_WIND = [0.46, -0.08, -0.52, -0.05, 0.20, -0.90];
 const SW_STRIKE = [-0.18, -0.44, -0.72, -0.85, -0.10, 1.25];
-const SH_REST = [-0.40, -0.26, -0.68, 0.0, 0.55, 0.05];
-const SH_BLOCK = [-0.05, -0.08, -0.58, 0.05, 0.0, 0.0];
+const SH_REST = [-0.46, -0.30, -0.66, 0.0, 0.6, 0.05];
+const SH_BLOCK = [-0.12, -0.14, -0.56, 0.05, 0.1, 0.0];
 function swingPose(u) {
   if (u < 0.25) return lerpArr(SW_REST, SW_WIND, easeInOut(u / 0.25));
   if (u < 0.45) { const t = (u - 0.25) / 0.2; return lerpArr(SW_WIND, SW_STRIKE, t * t); }
@@ -911,12 +994,15 @@ function swingPose(u) {
 /* ---------- enemies ---------- */
 const enemies = [];
 const TINTS = [0x3b4a6b, 0x4a3b5f, 0x2f4f5a, 0x5a3b4a];
-const ENEMY_OF = { osman: 'bizans', bizans: 'osman', roma: 'safevi', safevi: 'roma' };
+const ENEMY_OF = { osman: 'bizans', bizans: 'osman', roma: 'kartaca', safevi: 'roma', kartaca: 'roma', misir: 'pers', pers: 'misir' };
 const FACLOOK = {
   osman: { tints: [0x2b7a46, 0x3a8f55, 0x1f6a3c], accent: 0xb02a1e },
   bizans: { tints: [0x6a2a8a, 0x7e3a9c, 0x5a2378], accent: 0xd4a62a },
   roma: { tints: [0xa82c26, 0xc03a2a, 0x8c2420], accent: 0xd9b24c },
-  safevi: { tints: [0x2f6fb0, 0x2a8a7a, 0x3a5aa8], accent: 0xc0262a }
+  safevi: { tints: [0x2f6fb0, 0x2a8a7a, 0x3a5aa8], accent: 0xc0262a },
+  misir: { tints: [0xd8c28a, 0xc9a24b, 0xe6d9ae], accent: 0x1f5f9a },
+  pers: { tints: [0x6a2a6a, 0x2c4a8a, 0x8a2a3a], accent: 0xd4a62a },
+  kartaca: { tints: [0x8a4a8c, 0xa8592e, 0x6e3a78], accent: 0x2e8a8a }
 };
 const clothTex = canvasTex(64, 64, (g, w, h) => {
   g.fillStyle = '#d9d9d9'; g.fillRect(0, 0, w, h);
@@ -943,7 +1029,7 @@ function makeEnemy(tint, kind, accent, look) {
   const mats = [];
   const L = (c, map) => { const m = new THREE.MeshLambertMaterial({ color: c, map: map || null }); mats.push(m); return m; };
   const P = (c, s) => { const m = new THREE.MeshPhongMaterial({ color: c, shininess: s }); mats.push(m); return m; };
-  const tunic = L(tint, clothTex), skin = L(0xc89a76), dark = L(0x2a2320), leather = L(0x4a3322);
+  const tunic = L(tint, clothTex), skin = L(look === 'misir' ? 0xa8764f : [0xc89a76, 0xb98560, 0xd6a784, 0xa8764f, 0xe0b894][(tint >> 4) % 5]), dark = L(0x2a2320), leather = L(0x4a3322);
   const mail = L(0xb4bac2, mailTex), iron = P(0x8d949c, 60), gold = P(0xc9a24b, 70), blade = P(0xd5dce3, 100);
   const sash = L(accent || 0x7a1f1a, clothTex);
   const box = (w, h, d, mat, x, y, z, parent) => {
@@ -958,11 +1044,13 @@ function makeEnemy(tint, kind, accent, look) {
     g.add(piv); return piv;
   }
   /* legs with boots */
-  const legL = limb(0.2, 0.9, dark, -0.16, 0.9), legR = limb(0.2, 0.9, dark, 0.16, 0.9);
+  const pants = L(new THREE.Color(tint).multiplyScalar(0.45), clothTex);
+  const legL = limb(0.2, 0.9, pants, -0.16, 0.9), legR = limb(0.2, 0.9, pants, 0.16, 0.9);
+  box(0.27, 0.06, 0.36, gold, 0, -0.58, 0.03, legL); box(0.27, 0.06, 0.36, gold, 0, -0.58, 0.03, legR);
   box(0.25, 0.34, 0.34, leather, 0, -0.74, 0.03, legL);
   box(0.25, 0.34, 0.34, leather, 0, -0.74, 0.03, legR);
   /* torso, mail, belt, sash, cape, pauldrons */
-  box(0.62, 0.78, 0.34, tunic, 0, 1.3, 0);
+  { const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.29, 0.78, 16), tunic); tr.scale.z = 0.62; tr.position.set(0, 1.3, 0); g.add(tr); }
   box(0.66, 0.44, 0.38, mail, 0, 1.46, 0);
   box(0.68, 0.1, 0.4, leather, 0, 0.98, 0);
   box(0.12, 0.1, 0.04, gold, 0, 0.98, 0.21);
@@ -970,23 +1058,25 @@ function makeEnemy(tint, kind, accent, look) {
   box(0.58, 0.9, 0.05, sash, 0, 1.28, -0.22).rotation.x = 0.08;
   ball(0.13, iron, -0.38, 1.7, 0, null, 1, 0.7, 1);
   ball(0.13, iron, 0.38, 1.7, 0, null, 1, 0.7, 1);
+  { const col = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.04, 8, 16), sash); col.position.y = 1.7; col.rotation.x = Math.PI / 2; g.add(col); }
+  box(0.32, 0.03, 0.045, gold, 0, 0.58, 0.2); box(0.32, 0.03, 0.045, gold, 0, 0.9, 0.2);
   /* head */
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.12, 8), skin); neck.position.y = 1.76; g.add(neck);
   ball(0.19, skin, 0, 1.9, 0);
-  box(0.04, 0.03, 0.03, dark, -0.07, 1.93, 0.17);
-  box(0.04, 0.03, 0.03, dark, 0.07, 1.93, 0.17);
+  { const eyeW = L(0xf2efe6); for (const sx of [-0.07, 0.07]) { ball(0.03, eyeW, sx, 1.93, 0.171, null, 1.3, 0.78, 0.3); ball(0.014, dark, sx, 1.93, 0.178, null, 1, 1, 0.3); box(0.075, 0.016, 0.02, dark, sx, 1.97, 0.172).rotation.z = sx > 0 ? -0.18 : 0.18; } }
   box(0.15, 0.035, 0.04, dark, 0, 1.85, 0.18);
   ball(0.035, skin, 0, 1.9, 0.19);
   ball(0.045, skin, -0.19, 1.9, 0, null, 0.5, 1, 1); ball(0.045, skin, 0.19, 1.9, 0, null, 0.5, 1, 1);
   const mus = L(kind === 2 ? 0x1c1612 : 0x2e231b);
   box(0.075, 0.03, 0.04, mus, -0.05, 1.84, 0.19).rotation.z = 0.25;
   box(0.075, 0.03, 0.04, mus, 0.05, 1.84, 0.19).rotation.z = -0.25;
+  if (kind === 0 && ((tint >> 3) & 1)) ball(0.14, mus, 0, 1.79, 0.08, null, 1, 0.8, 0.8);
   if (kind !== 0) { const bd = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 8), mus); bd.position.set(0, 1.72, 0.1); bd.rotation.x = Math.PI; g.add(bd); }
   const moon = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.016, 6, 14, 4.6), gold); moon.position.set(0.14, 1.52, 0.2); moon.rotation.z = 0.6; g.add(moon);
   const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.4, 0.36, 12, 1, true), tunic); skirt.position.y = 0.86; g.add(skirt);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.6, 18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; g.add(shadow);
-  if (kind === 2) look = null;
+  if (kind === 2 && !look) look = null;
   const red = L(0xb02020);
   if (look === 'bizans') {
     ball(0.21, iron, 0, 2.0, 0, null, 1, 0.85, 1);
@@ -1000,6 +1090,19 @@ function makeEnemy(tint, kind, accent, look) {
     box(0.44, 0.13, 0.06, red, 0, 2.2, 0);
     box(0.05, 0.16, 0.05, iron, -0.2, 1.88, 0.05); box(0.05, 0.16, 0.05, iron, 0.2, 1.88, 0.05);
     box(0.64, 0.08, 0.4, red, 0, 1.0, 0);
+  } else if (look === 'misir') {
+    box(0.46, 0.34, 0.34, gold, 0, 2.02, 0); box(0.12, 0.34, 0.1, L(0x1f5f9a), 0.2, 1.74, 0.0); box(0.12, 0.34, 0.1, L(0x1f5f9a), -0.2, 1.74, 0.0);
+    const uraeus = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.14, 6), L(0x1f5f9a)); uraeus.position.set(0, 2.24, 0.18); g.add(uraeus);
+    box(0.2, 0.05, 0.03, L(0x1f5f9a), 0, 1.54, 0.2);
+  } else if (look === 'pers') {
+    const tiara = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.22, 0.4, 12), L(0x6a2a6a)); tiara.position.y = 2.2; g.add(tiara);
+    const tr = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.035, 6, 16), gold); tr.position.y = 2.02; tr.rotation.x = Math.PI / 2; g.add(tr);
+    for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.5, sp = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.12, 6), gold); sp.position.set(Math.sin(a) * 0.17, 2.46, Math.cos(a) * 0.17); g.add(sp); }
+    box(0.18, 0.12, 0.03, gold, 0, 1.52, 0.205);
+  } else if (look === 'kartaca') {
+    ball(0.21, iron, 0, 2.0, 0, null, 1, 0.9, 1);
+    box(0.04, 0.26, 0.4, L(0x2e8a8a), 0, 2.2, 0); box(0.04, 0.2, 0.1, gold, 0, 2.38, -0.12);
+    box(0.17, 0.17, 0.03, gold, 0, 1.52, 0.205); box(0.05, 0.12, 0.035, L(0x2e8a8a), 0, 1.52, 0.225);
   } else if (look === 'safevi') {
     const taj = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.52, 12), red); taj.position.y = 2.28; g.add(taj);
     const tb = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.04, 8, 16), L(0xe6dcc0, clothTex)); tb.position.y = 2.03; tb.rotation.x = Math.PI / 2; g.add(tb);
@@ -1038,22 +1141,54 @@ function makeEnemy(tint, kind, accent, look) {
     const fur = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.1, 8, 18), L(0x6a5238)); fur.position.y = 1.72; fur.rotation.x = Math.PI / 2; g.add(fur);
     ball(0.12, gold, 0, 1.48, 0.2, null, 1, 1, 0.5);
   }
+  /* faction costumes */
+  {
+    const sv = 0.96 + ((tint >> 5) & 3) * 0.03; g.scale.set(sv, sv, sv);
+    const ring = (r, y, mat, tube) => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, tube || 0.025, 6, 20), mat); t.rotation.x = Math.PI / 2; t.position.y = y; g.add(t); return t; };
+    if (look === 'roma') {
+      for (const yy of [1.66, 1.56, 1.46, 1.36, 1.26]) { const band = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.32, 0.07, 16), iron); band.scale.z = 0.68; band.position.y = yy; g.add(band); }
+      for (let i = 0; i < 9; i++) { const a = i * TAU / 9, pt = box(0.12, 0.3, 0.03, red, Math.sin(a) * 0.33, 0.82, Math.cos(a) * 0.27); pt.rotation.y = a; box(0.12, 0.03, 0.035, gold, Math.sin(a) * 0.33, 0.66, Math.cos(a) * 0.27).rotation.y = a; }
+    } else if (look === 'misir') {
+      const kilt = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.46, 0.42, 16, 1, true), L(0xf0e6c8, clothTex)); kilt.material.side = THREE.DoubleSide; kilt.position.y = 0.84; g.add(kilt);
+      ring(0.46, 0.64, L(0x1f5f9a), 0.03);
+      const col = ring(0.26, 1.7, gold, 0.07); col.scale.set(1, 1.1, 0.5);
+      ring(0.3, 1.66, L(0x1f5f9a), 0.035).scale.set(1, 1.1, 0.5);
+    } else if (look === 'pers') {
+      const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.5, 0.7, 18, 1, true), L(new THREE.Color(tint).multiplyScalar(0.9), clothTex)); robe.material.side = THREE.DoubleSide; robe.position.y = 0.55; g.add(robe);
+      ring(0.5, 0.2, gold, 0.03); ring(0.45, 0.32, L(accent || 0xd4a62a), 0.02);
+      box(0.7, 0.12, 0.42, gold, 0, 1.0, 0).scale.z = 1;
+    } else if (look === 'bizans') {
+      ring(0.42, 0.67, gold, 0.03); ring(0.36, 0.74, L(0xb02020), 0.02);
+      box(0.1, 0.8, 0.03, gold, 0.28, 1.25, 0.2); box(0.1, 0.8, 0.03, gold, -0.28, 1.25, 0.2);
+    } else if (look === 'safevi') {
+      box(0.74, 0.16, 0.44, L(accent || 0xc0262a, clothTex), 0, 1.02, 0); box(0.74, 0.03, 0.45, gold, 0, 1.1, 0);
+      for (const sx of [-1, 1]) box(0.06, 0.5, 0.03, L(0x1f7a5a), sx * 0.2, 1.3, 0.2);
+    } else if (look === 'kartaca') {
+      ball(0.31, gold, 0, 1.45, 0.03, null, 1, 0.72, 0.62);
+      ring(0.4, 0.66, L(0x2e8a8a), 0.04); ring(0.33, 0.78, gold, 0.02);
+    } else {
+      box(0.72, 0.16, 0.44, sash, 0, 1.03, 0);
+      for (let i = 0; i < 7; i++) box(0.02, 0.12, 0.02, gold, -0.27 + i * 0.09, 0.9, 0.23);
+      ring(0.42, 0.7, L(0xd8cdb0, clothTex), 0.025);
+    }
+  }
   /* arms, gloves, bracers */
   const armR = limb(0.14, 0.6, tunic, 0.4, 1.62);
   const armL = limb(0.14, 0.6, tunic, -0.4, 1.62);
   armL.rotation.x = -0.9;
   ball(0.08, leather, 0, -0.62, 0, armR);
   ball(0.08, leather, 0, -0.62, 0, armL);
-  box(0.17, 0.14, 0.17, iron, 0, -0.48, 0, armR);
+  box(0.17, 0.14, 0.17, iron, 0, -0.48, 0, armR); box(0.17, 0.035, 0.17, gold, 0, -0.38, 0, armR); box(0.17, 0.035, 0.17, gold, 0, -0.38, 0, armL);
   box(0.17, 0.14, 0.17, iron, 0, -0.48, 0, armL);
   /* curved sword in the right hand */
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.18, 8), leather); handle.position.y = -0.62; armR.add(handle);
-  box(0.24, 0.045, 0.07, gold, 0, -0.72, 0, armR);
+  const swordParts = [];
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.18, 8), leather); handle.position.y = -0.62; armR.add(handle); swordParts.push(handle);
+  swordParts.push(box(0.24, 0.045, 0.07, gold, 0, -0.72, 0, armR));
   let bx = 0, by = -0.74, ang = 0;
   for (let i = 0; i < 5; i++) {
     const segL = 0.2, w = 0.075 * (1 - i * 0.1);
     const geo = new THREE.BoxGeometry(w, segL + 0.012, 0.022); geo.translate(0, -segL / 2, 0);
-    const m = new THREE.Mesh(geo, blade); m.position.set(bx, by, 0); m.rotation.z = ang; armR.add(m);
+    const m = new THREE.Mesh(geo, blade); m.position.set(bx, by, 0); m.rotation.z = ang; armR.add(m); swordParts.push(m);
     bx += Math.sin(ang) * segL; by -= Math.cos(ang) * segL; ang += 0.1;
   }
   /* round shield on the left */
@@ -1065,7 +1200,7 @@ function makeEnemy(tint, kind, accent, look) {
   const sboss = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 6, 0, TAU, 0, Math.PI / 2), gold);
   sboss.rotation.x = Math.PI / 2; sboss.position.set(-0.42, 1.28, 0.33); g.add(sboss);
   const sc = rnd(0.97, 1.06); g.scale.set(sc, sc, sc);
-  return { g: g, mats: mats, blade: blade, legL: legL, legR: legR, armR: armR, armL: armL, cape: cape };
+  return { g: g, mats: mats, blade: blade, legL: legL, legR: legR, armR: armR, armL: armL, cape: cape, sword: swordParts };
 }
 function attackers() { let n = 0; for (const e of enemies) if (e.state === 'windup' || e.state === 'strike') n++; return n; }
 function aliveCount() { let n = 0; for (const e of enemies) if (e.state !== 'dead') n++; return n; }
@@ -1215,7 +1350,7 @@ let level = 1, selLevel = 1, levelEm = 0, levelBig = false, levelOpened = false,
 let vmF = 1, levelDrop = null, streak = 0;
 
 /* ---------- progress, coins, shop ---------- */
-const PANELS = ['start', 'help', 'shop', 'credits', 'over', 'lvlend', 'chestScene', 'facSel', 'mapPanel', 'mpPanel', 'questPanel', 'savePanel'];
+const PANELS = ['start', 'help', 'shop', 'market', 'credits', 'over', 'lvlend', 'chestScene', 'facSel', 'mapPanel', 'mpPanel', 'questPanel', 'savePanel'];
 function show(id) { for (const p of PANELS) $(p).hidden = p !== id; }
 const SAVE_KEY = 'kaleAvlusu.v1';
 /* Second half, built and tested but switched off: sword designs from chests, armor durability and repair, Demirci Eli. Set true to turn it on. */
@@ -1230,7 +1365,7 @@ const ITEMS = [
   { id: 'power', name: 'KILIÇ GÜCÜ', info: 'Her seviyede vuruşların %8\'i çifte hasar verir.', cost: [150, 300, 500] },
   { id: 'speed', name: 'AYAK ÇABUKLUĞU', info: 'Yürüyüş hızı her seviyede %6 artar.', cost: [100, 200, 350] },
   { id: 'boy', name: 'BOY UZAMASI', info: 'Boyun uzar: ufku daha yüksekten görürsün, menzilin biraz artar.', cost: [150, 300, 550] },
-  { id: 'army', name: 'ORDU', info: 'Her seviyede arkana 1 asker katılır. Başlangıçta hiç askerin yok. Düşen askerler bir sonraki bölümde yeniden gelir.', cost: [100, 200, 350, 550, 800, 1200] },
+  { id: 'army', name: 'ORDU', info: 'Her seviyede arkana 1 asker katılır. Başlangıçta 2 askerin var, en çok 15 asker olur. Düşen askerler bir sonraki bölümde yeniden gelir.', cost: [0, 0, 100, 200, 350, 550, 800, 1200, 1700, 2300, 3000, 3800, 4700, 5700, 6800] },
   { id: 'armyhp', name: 'ASKER CANI', info: 'Askerlerinin canı her seviyede %20 artar.', cost: [120, 240, 400, 650] },
   { id: 'armygear', name: 'ASKER ZIRHI', info: 'Askerler her seviyede darbelerin %8\'ini daha az yer.', cost: [150, 300, 500, 800] },
   { id: 'armydmg', name: 'ASKER KILICI', info: 'Askerlerin vuruşlarının her seviyede %15\'i çifte hasar verir.', cost: [150, 300, 500, 800] },
@@ -1241,8 +1376,17 @@ const HEROES = [
   { id: 'fatih', name: 'FATİH SULTAN MEHMED', cost: 12, tint: 0x7a1f4a, accent: 0xf3d36b, info: 'İstanbul\'un fatihi. Güçlü vurur, kaleleri ve kapıları iki kat hızlı yıkar.' },
   { id: 'yavuz', name: 'YAVUZ SULTAN SELİM', cost: 12, tint: 0x20202e, accent: 0xb3261e, info: 'Korkusuz sultan. Özel hamle çubuğun %60 daha çabuk dolar.' },
   { id: 'kanuni', name: 'KANUNİ SULTAN SÜLEYMAN', cost: 18, tint: 0x2a3f7a, accent: 0xf3d36b, info: 'Asırlık hükümdar. Kazandığın akçe %20 artar.' },
-  { id: 'barbaros', name: 'BARBAROS HAYREDDİN', cost: 18, tint: 0x8a2a2a, accent: 0x1f6a6a, info: 'Denizlerin kaptanı. Yay hasarın 1 artar, yay %30 daha çabuk hazır olur.' }
+  { id: 'barbaros', name: 'BARBAROS HAYREDDİN', cost: 18, tint: 0x8a2a2a, accent: 0x1f6a6a, info: 'Denizlerin kaptanı. Yay hasarın 1 artar, yay %30 daha çabuk hazır olur.' },
+  { id: 'belisarius', name: 'BELİSARİOS (BİZANS)', cost: 0, like: 'osman', look: 'bizans', tint: 0x6a2a8a, accent: 0xd4a62a, info: 'Justinianos\'un büyük komutanı. Bedava. Ordundaki askerlerin canı %25 artar.' },
+  { id: 'scipio', name: 'SCİPİO AFRİCANUS (ROMA)', cost: 8, like: 'fatih', look: 'roma', tint: 0xa82c26, accent: 0xd9b24c, info: 'Kartaca\'yı yenen Romalı. Kapıları iki kat hızlı yıkar, askerlerinin vuruşu güçlenir.' },
+  { id: 'sezar', name: 'JÜLYÜS SEZAR (ROMA)', cost: 15, like: 'kanuni', look: 'roma', tint: 0x7a1c1c, accent: 0xf3d36b, info: 'Roma\'nın imparator komutanı. Kazandığın akçe %20 artar.' },
+  { id: 'hannibal', name: 'HANNİBAL (KARTACA)', cost: 15, like: 'yavuz', look: 'kartaca', tint: 0x7a3a8a, accent: 0x2e8a8a, info: 'Alpler\'i filleriyle aşan komutan. Özel hamle çubuğun %60 daha çabuk dolar.' },
+  { id: 'iskender', name: 'İSKENDER (MAKEDONYA)', cost: 18, like: 'kanuni', tint: 0x3a4a8a, accent: 0xf3d36b, info: 'Dünyayı fetheden kral. Kazandığın akçe %20 artar.' },
+  { id: 'kyros', name: 'KYROS (PERS)', cost: 15, like: 'barbaros', look: 'pers', tint: 0x5a2a6a, accent: 0xd4a62a, info: 'Pers İmparatorluğu\'nun kurucusu. Yay hasarın 1 artar, yay daha çabuk hazır olur.' },
+  { id: 'ramses', name: 'II. RAMSES (MISIR)', cost: 15, like: 'osman', look: 'misir', tint: 0xc9a24b, accent: 0x1f5f9a, info: 'Firavunların en büyüğü. Ordundaki askerlerin canı %25 artar.' },
+  { id: 'ismail', name: 'ŞAH İSMAİL (SAFEVİ)', cost: 12, like: 'yavuz', look: 'safevi', tint: 0x2a5aa8, accent: 0xc0262a, info: 'Safevi devletinin kurucusu. Özel hamle çubuğun %60 daha çabuk dolar.' }
 ];
+function heroKind() { const h = HEROES.find((x) => x.id === heroId()); return h ? (h.like || h.id) : ''; }
 function heroId() { return save.hero && save.heroes.indexOf(save.hero) >= 0 ? save.hero : ''; }
 const ARMORS = [
   { id: 'deri', name: 'DERİ ZIRH', price: 150, red: 0.10, dur: 60, col: 0x7a5230 },
@@ -1262,7 +1406,7 @@ const ARMORS = [
   { id: 'hunkar', name: 'HÜNKÂR ZIRHI', price: 15000, red: 0.72, dur: 900, col: 0x7a1f4a, perk: 'hp40', pk: 'Azami can 40 artar.' }
 ];
 function aperk() { const a = ARMORS.find((x) => x.id === save.armor); return a && a.perk && durOf(a) > 0 ? a.perk : ''; }
-function coinMul() { return 1 + (save.skin === 'sultan' ? 0.3 : 0) + (aperk() === 'coin' ? 0.15 : 0) + (heroId() === 'kanuni' ? 0.2 : 0); }
+function coinMul() { return 1 + (save.skin === 'sultan' ? 0.3 : 0) + (aperk() === 'coin' ? 0.15 : 0) + (heroKind() === 'kanuni' ? 0.2 : 0); }
 function reachP() { return 2.8 * (1 + 0.08 * save.lv.reach + 0.04 * save.lv.boy) * (save.skin === 'hilal' ? 1.3 : 1) * (save.skin === 'mizrak' ? 1.35 : 1); }
 const SKINS = [
   { id: 'celik', name: 'ÇELİK KILIÇ', rarity: '', price: 0, pw: 'Özel gücü yok.', blade: 0xd5dce3, glow: 0x000000, hilt: 0xc9a24b, spark: 0xffc566 },
@@ -1294,7 +1438,7 @@ function cleanName(v) { return String(v).replace(/\s+/g, ' ').trim().slice(0, 16
 function addr(rest) { return save.name ? save.name + ', ' + rest : rest.charAt(0).toLocaleUpperCase('tr') + rest.slice(1); }
 const save = {
   coins: 0, em: 0, name: '', owned: [], armor: '', dur: {}, skins: ['celik'], skin: 'celik',
-  abil: { jump: false, dash: false, heal: false, smith: false, bow: false, horse: false, mehter: false }, lv: { shield: 0, helm: 0, sword: 0, reach: 0, power: 0, speed: 0, boy: 0, army: 0, armyhp: 0, armygear: 0, armydmg: 0, medic: 0 }, level: 1, fac: '', map: {}, news: [], daily: '', pity: 0
+  abil: { jump: false, dash: false, heal: false, smith: false, bow: false, horse: false, mehter: false }, lv: { shield: 0, helm: 0, sword: 0, reach: 0, power: 0, speed: 0, boy: 0, army: 2, armyhp: 0, armygear: 0, armydmg: 0, medic: 0 }, level: 1, fac: '', mkt: { d: 0, b: [] }, map: {}, news: [], daily: '', pity: 0
 };
 save.heroes = []; save.hero = '';
 save.incT = 0; save.q = { d: '', p: {}, c: {} }; save.st = { kills: 0, blocks: 0, wins: 0, boss: 0, provs: 0 }; save.ach = {};
@@ -1302,7 +1446,10 @@ const FACS = [
   { id: 'osman', name: 'OSMANLI', col: '#2e9a5d', start: 'bursa', info: 'Bursa\'dan başlar.' },
   { id: 'bizans', name: 'BİZANS', col: '#8e4bb8', start: 'istanbul', info: 'Konstantiniyye\'den başlar.' },
   { id: 'roma', name: 'ROMA', col: '#c0392b', start: 'roma', info: 'Roma\'dan başlar.' },
-  { id: 'safevi', name: 'SAFEVİ', col: '#2f78c4', start: 'tebriz', info: 'Tebriz\'den başlar.' }
+  { id: 'safevi', name: 'SAFEVİ', col: '#2f78c4', start: 'tebriz', info: 'Tebriz\'den başlar.' },
+  { id: 'misir', name: 'ESKİ MISIR', col: '#d8a830', start: 'misir', info: 'Firavunlar diyarı Mısır\'dan başlar.' },
+  { id: 'pers', name: 'PERS İMPARATORLUĞU', col: '#8a3aa0', start: 'pers', info: 'Persepolis\'ten başlar.' },
+  { id: 'kartaca', name: 'KARTACA', col: '#1f9a9a', start: 'kartaca', info: 'Hannibal\'in şehri Kartaca\'dan başlar.' }
 ];
 let refund = 0;
 try {
@@ -1315,6 +1462,8 @@ try {
       const v = raw.lv && raw.lv[it.id];
       if (Number.isFinite(v)) save.lv[it.id] = clamp(Math.floor(v), 0, it.cost.length);
     }
+    if (save.lv.army < 2) save.lv.army = 2;
+    if (raw.mkt && Number.isFinite(raw.mkt.d) && Array.isArray(raw.mkt.b)) save.mkt = { d: raw.mkt.d, b: raw.mkt.b.filter((x) => typeof x === 'string').slice(0, 30) };
     if (Array.isArray(raw.owned)) for (const a of ARMORS) if (raw.owned.indexOf(a.id) >= 0) save.owned.push(a.id);
     if (typeof raw.armor === 'string' && save.owned.indexOf(raw.armor) >= 0) save.armor = raw.armor;
     if (raw.dur && typeof raw.dur === 'object') for (const a of ARMORS) if (Number.isFinite(raw.dur[a.id])) save.dur[a.id] = clamp(raw.dur[a.id], 0, a.dur);
@@ -1451,7 +1600,7 @@ function applyUpgrades() {
   blockDot = [0.3, 0.1, -0.1, -0.3][L.shield];
   maxHp = 100 + 15 * L.helm;
   ATK_DUR = (0.56 - 0.05 * L.sword) * (save.skin === 'mizrak' ? 1.2 : save.skin === 'balta' ? 1.3 : save.skin === 'gurz' ? 1.15 : 1);
-  const k = 1 + 0.1 * L.shield;
+  const k = 0.6 + 0.045 * L.shield;
   shieldG.scale.set(k, k, k);
   applyArmorLook();
   const sk = SKINS.find((x) => x.id === save.skin) || SKINS[0];
@@ -1506,6 +1655,32 @@ function shopRow(list, o) {
   if (o.btn2) acts.appendChild(mkBtn(o.btn2.label, o.btn2.disabled, o.btn2.click, ' sm2'));
   row.appendChild(info); row.appendChild(acts); list.appendChild(row);
 }
+function mkDay() { return Math.floor(Date.now() / 86400000); }
+function mkStock() {
+  let sd = (mkDay() * 9301 + 49297) % 233280;
+  const rn = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+  const idx = ARMORS.map((a, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rn() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  return idx.slice(0, 6).map((i) => { const a = ARMORS[i]; return { a: a, price: Math.max(20, Math.round(a.price * 0.4 / 5) * 5), frac: 0.25 + Math.round(rn() * 25) / 100 }; });
+}
+function renderMarket() {
+  const list = $('mkList'); list.textContent = '';
+  $('mkCoins').textContent = save.coins;
+  if (save.mkt.d !== mkDay()) { save.mkt = { d: mkDay(), b: [] }; persist(); }
+  for (const it of mkStock()) {
+    const a = it.a, owned = save.owned.indexOf(a.id) >= 0, sold = save.mkt.b.indexOf(a.id) >= 0;
+    shopRow(list, { name: 'İKİNCİ EL ' + a.name, col: a.col, bar: it.frac,
+      info: 'Yıpranmış: ömrünün ' + Math.round(it.frac * 100) + '% kadarı kalmış. Hasar azaltma %' + Math.round(a.red * 100) + '.' + (a.pk ? ' ' + a.pk : ''),
+      label: sold ? 'SATILDI' : owned ? 'ZATEN VAR' : it.price + ' AKÇE', disabled: sold || owned || save.coins < it.price,
+      click: () => { if (save.coins < it.price || owned || sold) return; save.coins -= it.price; save.owned.push(a.id); save.dur[a.id] = Math.max(1, Math.round(a.dur * it.frac)); save.mkt.b.push(a.id); persist(); refreshCoins(); sfx.coin(); toast('Zırhı Mağaza > Zırh sekmesinden kuşanabilirsin.', 2600); renderMarket(); } });
+  }
+  const ca = ARMORS.find((x) => x.id === save.armor), low = ca && durOf(ca) < ca.dur * 0.5;
+  shopRow(list, { name: 'SEYYAR YAMACI', info: 'Kuşandığın zırhı yarım ömre kadar yamar. Fazlasını yapamaz.',
+    label: !ca ? 'ZIRHIN YOK' : low ? Math.max(10, Math.ceil((ca.dur * 0.5 - durOf(ca)) / ca.dur * ca.price * 0.12)) + ' AKÇE' : 'GEREK YOK',
+    disabled: !ca || !low || save.coins < (ca ? Math.max(10, Math.ceil((ca.dur * 0.5 - durOf(ca)) / ca.dur * ca.price * 0.12)) : 0),
+    click: () => { const cost = Math.max(10, Math.ceil((ca.dur * 0.5 - durOf(ca)) / ca.dur * ca.price * 0.12)); if (save.coins < cost) return; save.coins -= cost; save.dur[ca.id] = Math.round(ca.dur * 0.5); persist(); applyUpgrades(); refreshCoins(); sfx.coin(); renderMarket(); } });
+}
+function openMarket() { pauseInputs(); renderMarket(); show('market'); }
 function repairCost(a) { return Math.ceil((a.dur - durOf(a)) / a.dur * a.price * 0.25); }
 function renderShop() {
   const list = $('shopList');
@@ -1859,11 +2034,45 @@ function renderFacList() {
     box.append(b);
   }
 }
+let _cells = null;
+function provCells() {
+  if (_cells) return _cells;
+  _cells = {};
+  const R = 26;
+  for (const p of PROVS) {
+    let pts = [];
+    for (let k = 0; k < 32; k++) { const a = k * TAU / 32; pts.push([p.x + Math.cos(a) * R, p.y + Math.sin(a) * R]); }
+    for (const q of PROVS) {
+      if (q === p) continue;
+      const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+      if (d > 2 * R + 1 || d < 0.01) continue;
+      const mx = p.x + dx / 2, my = p.y + dy / 2, nx = dx / d, ny = dy / d, out = [];
+      const sd = (v) => (v[0] - mx) * nx + (v[1] - my) * ny;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length], da = sd(a), db = sd(b);
+        if (da <= 0) out.push(a);
+        if ((da <= 0) !== (db <= 0)) { const t = da / (da - db); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+      }
+      pts = out; if (pts.length < 3) break;
+    }
+    const wob = (v) => [v[0] + Math.sin(v[0] * 1.9 + v[1] * 2.7) * 0.55 + Math.sin(v[1] * 4.1) * 0.25, v[1] + Math.cos(v[0] * 2.3 - v[1] * 1.7) * 0.55 + Math.cos(v[0] * 3.7) * 0.25];
+    const sm = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.8));
+      for (let k = 0; k < n; k++) sm.push(wob([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]));
+    }
+    _cells[p.id] = sm;
+  }
+  return _cells;
+}
+const seaPaths = [];
 function renderMap() {
   const svg = $('mapSvg'), NS = 'http://www.w3.org/2000/svg'; svg.textContent = '';
   const mk = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
   const X = MX, Y = MY;
-  const poly = (pts, at) => mk('path', Object.assign({ d: 'M' + pts.map((q) => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L') + 'Z' }, at));
+  seaPaths.length = 0;
+  const pd = (pts) => 'M' + pts.map((q) => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L') + 'Z';
+  const poly = (pts, at) => { if (at && at.fill === 'url(#pSea)') seaPaths.push(pd(pts)); return mk('path', Object.assign({ d: pd(pts) }, at)); };
   const defs = mk('defs', {});
   const pat = (id, w, inner) => { const p = document.createElementNS(NS, 'pattern'); p.setAttribute('id', id); p.setAttribute('width', w); p.setAttribute('height', w); p.setAttribute('patternUnits', 'userSpaceOnUse'); p.setAttribute('patternTransform', 'scale(.62)'); p.innerHTML = inner; defs.append(p); };
   pat('pLand', 4, '<rect width="4" height="4" fill="#c9b27c"/><circle cx="1" cy="1.1" r=".3" fill="#b79f68"/><circle cx="3" cy="2.9" r=".25" fill="#d6c28f"/>');
@@ -1882,17 +2091,52 @@ function renderMap() {
   poly([[48,30.2],[49.5,30],[50.5,28.5],[52.5,27.3],[55,26.2],[56.5,26.4],[56.5,24],[54,24.3],[51.5,25],[50.8,26.5],[49.5,27.8],[48.4,29.2]], sea);
   poly([[56.5,26.4],[62,25],[70,24],[78,22],[78,13],[52,13],[55,17],[58.5,20],[59.8,22.5],[56.4,24.5]], sea);
   poly([[32.5,29.8],[34.5,28],[36.5,24],[39,20],[41.5,16.5],[43,13],[39,13],[38,16],[37,19.5],[35,23],[33.5,27],[32.3,29.9]], sea);
+  /* territories: borders like a modern political map, clipped to land */
+  {
+    const mask = document.createElementNS(NS, 'mask');
+    mask.setAttribute('id', 'landMask'); mask.setAttribute('maskUnits', 'userSpaceOnUse'); mask.setAttribute('x', 0); mask.setAttribute('y', 0); mask.setAttribute('width', MW); mask.setAttribute('height', MH);
+    const wr = document.createElementNS(NS, 'rect'); wr.setAttribute('x', 0); wr.setAttribute('y', 0); wr.setAttribute('width', MW); wr.setAttribute('height', MH); wr.setAttribute('fill', '#fff'); mask.append(wr);
+    for (const d of seaPaths) { const sp = document.createElementNS(NS, 'path'); sp.setAttribute('d', d); sp.setAttribute('fill', '#000'); mask.append(sp); }
+    defs.append(mask);
+    const cells = provCells(), cg = mk('g', { mask: 'url(#landMask)' });
+    const cpath = (q) => 'M' + cells[q.id].map((v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1)).join('L') + 'Z';
+    const addP = (at) => { const e = document.createElementNS(NS, 'path'); for (const k in at) e.setAttribute(k, at[k]); cg.append(e); return e; };
+    for (const q of PROVS) {
+      const o = provOwner(q.id), f = o ? facOf(o) : null;
+      const e = addP({ d: cpath(q), fill: f ? f.col : '#a89468', 'fill-opacity': f ? 0.58 : 0.26, stroke: '#4a3315', 'stroke-width': 0.4, 'stroke-linejoin': 'round' });
+      e.style.cursor = 'pointer';
+      e.addEventListener('click', () => { mapSel = q.id; resetArm = false; renderMap(); });
+    }
+    for (const q of PROVS) {
+      const sel = mapSel === q.id, atk = canAttack(q);
+      if (sel || atk) addP({ d: cpath(q), fill: sel ? 'rgba(255,215,106,.18)' : 'none', stroke: sel ? '#ffd76a' : '#fff', 'stroke-width': sel ? 0.9 : 0.5, 'stroke-dasharray': sel ? '0' : '1.4 0.9', 'stroke-linejoin': 'round', 'pointer-events': 'none' });
+    }
+  }
   /* mountains */
   const mt = (lo, la, n) => { for (let k = 0; k < n; k++) { const x = X(lo) + (k % 3) * 1.6 - 1.6, y = Y(la) + Math.floor(k / 3) * 1.4; mk('path', { d: 'M' + (x - .9) + ' ' + (y + .7) + 'L' + x + ' ' + (y - .7) + 'L' + (x + .9) + ' ' + (y + .7), fill: 'none', stroke: '#6e5a34', 'stroke-width': .3, 'stroke-linejoin': 'round' }); } };
   mt(10.5, 46.9, 6); mt(0.5, 42.7, 3); mt(21.5, 43.3, 3); mt(34, 37.2, 6); mt(43, 43.2, 4); mt(47, 33.5, 6); mt(-3.5, 32, 3); mt(68, 36.5, 6);
-  for (const p of PROVS) { const o = provOwner(p.id); if (o) mk('circle', { cx: p.x, cy: p.y, r: 8, fill: facOf(o).col, opacity: .3 }); }
-  for (let i = 0; i < PROVS.length; i++) for (let j = i + 1; j < PROVS.length; j++) if (adjacent(PROVS[i], PROVS[j])) mk('line', { x1: PROVS[i].x, y1: PROVS[i].y, x2: PROVS[j].x, y2: PROVS[j].y, stroke: 'rgba(60,40,15,.5)', 'stroke-width': .22, 'stroke-dasharray': '.8 .6' });
+  for (let i = 0; i < PROVS.length; i++) for (let j = i + 1; j < PROVS.length; j++) if (PLINKS.some((l) => (l[0] === PROVS[i].id && l[1] === PROVS[j].id) || (l[1] === PROVS[i].id && l[0] === PROVS[j].id))) mk('line', { x1: PROVS[i].x, y1: PROVS[i].y, x2: PROVS[j].x, y2: PROVS[j].y, stroke: 'rgba(60,40,15,.5)', 'stroke-width': .22, 'stroke-dasharray': '.8 .6' });
   for (const p of PROVS) {
     const o = provOwner(p.id), f = o ? facOf(o) : null, atk = canAttack(p);
-    mk('circle', { cx: p.x, cy: p.y, r: mapSel === p.id ? 2.2 : 1.65, fill: f ? f.col : '#8a8070', stroke: mapSel === p.id ? '#ffd76a' : atk ? '#fff' : 'rgba(0,0,0,.6)', 'stroke-width': mapSel === p.id ? .6 : atk ? .5 : .28 });
+    mk('path', { d: 'M-1.4 1.1V-0.4H-1V-1.1H-0.45V-0.4H0.45V-1.1H1V-0.4H1.4V1.1Z', transform: 'translate(' + p.x + ' ' + (p.y - 0.2) + ') scale(' + (mapSel === p.id ? 1.45 : 1.15) + ')', fill: f ? f.col : '#8a8070', stroke: mapSel === p.id ? '#ffd76a' : atk ? '#fff' : '#2a1c0c', 'stroke-width': mapSel === p.id ? .4 : atk ? .32 : .26, 'stroke-linejoin': 'round' });
     const t = mk('text', { x: p.x, y: p.y + 4.2, 'font-size': 2.3, 'text-anchor': 'middle' }); t.textContent = p.name;
     const h = mk('circle', { cx: p.x, cy: p.y, r: 3.6, class: 'hit' });
     h.addEventListener('click', () => { mapSel = p.id; resetArm = false; renderMap(); });
+  }
+  {
+    const rg = document.createElementNS(NS, 'radialGradient'); rg.setAttribute('id', 'vig'); rg.setAttribute('cx', '50%'); rg.setAttribute('cy', '50%'); rg.setAttribute('r', '72%');
+    for (const [o, op] of [[0.55, 0], [1, 0.42]]) { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', o); st.setAttribute('stop-color', '#2a1a08'); st.setAttribute('stop-opacity', op); rg.append(st); }
+    defs.append(rg);
+    mk('rect', { x: 0, y: 0, width: MW, height: MH, fill: 'url(#vig)', 'pointer-events': 'none' });
+    mk('rect', { x: 1.2, y: 1.2, width: MW - 2.4, height: MH - 2.4, fill: 'none', stroke: '#6b4a22', 'stroke-width': 1.1, 'pointer-events': 'none' });
+    mk('rect', { x: 2.5, y: 2.5, width: MW - 5, height: MH - 5, fill: 'none', stroke: '#c9a24b', 'stroke-width': 0.35, 'pointer-events': 'none' });
+    const cg = mk('g', { transform: 'translate(' + (MW - 20) + ' 24)', 'pointer-events': 'none' });
+    const add = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); cg.append(e); return e; };
+    add('circle', { r: 9.5, fill: 'rgba(239,227,200,.55)', stroke: '#4a3315', 'stroke-width': 0.4 });
+    add('circle', { r: 7.4, fill: 'none', stroke: '#8d6a22', 'stroke-width': 0.25 });
+    add('path', { d: 'M0 -8.5L1.6 -1.6L8.5 0L1.6 1.6L0 8.5L-1.6 1.6L-8.5 0L-1.6 -1.6Z', fill: '#a8341f', stroke: '#4a3315', 'stroke-width': 0.3 });
+    add('path', { d: 'M0 -8.5L1.6 -1.6L0 0L-1.6 -1.6Z', fill: '#e8d9b0' });
+    const nt = add('text', { x: 0, y: -11, 'font-size': 3.6, 'text-anchor': 'middle' }); nt.textContent = 'K';
   }
   const nw = $('mapNews'); nw.textContent = '';
   for (const t of save.news) { const d = document.createElement('div'); d.textContent = t; if (t.indexOf('senden aldı') >= 0) d.className = 'bad'; nw.append(d); }
@@ -2169,6 +2413,290 @@ function coopGuestUpdate(dt) {
   }
 }
 
+/* ---------- açık dünya ---------- */
+const EX = { x: 2000, z: 2000, R: 125 };
+let exG = null, exT = 0;
+const exObs = [], exFolk = [], exSheep = [], exCoins = [], exCull = [], exHouses = [], exStalls = [];
+let exMosque = null, exMiniT = 0, exCullT = 0;
+const EX_LINES = ['Hoş geldin yolcu!', 'Selamün aleyküm!', 'Kale güvende, sağ ol kahraman.', 'Pazara uğra, taze ekmek var.', 'Yolun açık olsun!', 'Koyunlar bu yıl çok semiz.'];
+function buildExplore() {
+  if (exG) { exG.visible = true; return; }
+  exG = new THREE.Group(); exG.position.set(EX.x, 0, EX.z); scene.add(exG);
+  const L = (c) => new THREE.MeshLambertMaterial({ color: c });
+  const grass = canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#5f9040'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 520; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(40,85,25,.35)' : 'rgba(160,200,90,.3)'; g.fillRect(rnd(0, w), rnd(0, h), rnd(1, 3), rnd(2, 6)); }
+    for (let i = 0; i < 26; i++) { g.fillStyle = ['#f2e86a', '#ffffff', '#e87aa0', '#8a9af0'][i % 4]; g.fillRect(rnd(0, w), rnd(0, h), 2, 2); }
+  }, 40, 40);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(175, 48), new THREE.MeshLambertMaterial({ map: grass })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; exG.add(ground);
+  const roadM = L(0xa68656);
+  const r1 = new THREE.Mesh(new THREE.PlaneGeometry(6, 300), roadM); r1.rotation.x = -Math.PI / 2; r1.position.y = 0.01; exG.add(r1);
+  const r2 = new THREE.Mesh(new THREE.PlaneGeometry(300, 6), roadM); r2.rotation.x = -Math.PI / 2; r2.position.y = 0.012; exG.add(r2);
+  /* trees */
+  const trunkG = new THREE.CylinderGeometry(0.25, 0.35, 2.2, 7), c1G = new THREE.ConeGeometry(1.7, 3.2, 8), c2G = new THREE.ConeGeometry(1.25, 2.4, 8);
+  const trunkM = L(0x5a3c20), leafMs = [L(0x2f6e2a), L(0x3b7d30), L(0x255f26), L(0x4a8a35)];
+  for (let i = 0, n = 0; n < 60 && i < 800; i++) {
+    const a = rnd(0, TAU), d = rnd(30, 120), x = Math.sin(a) * d, z = Math.cos(a) * d;
+    if (Math.abs(x) < 15 || Math.abs(z) < 15) continue;
+    const t = new THREE.Group(), lm = leafMs[n % 4], sc = rnd(0.8, 1.35);
+    const tr = new THREE.Mesh(trunkG, trunkM); tr.position.y = 1.1; t.add(tr);
+    const a1 = new THREE.Mesh(c1G, lm); a1.position.y = 3.6; t.add(a1);
+    const a2 = new THREE.Mesh(c2G, lm); a2.position.y = 5.1; t.add(a2);
+    t.scale.set(sc, sc, sc); t.position.set(x, 0, z); exG.add(t); exObs.push({ x: x, z: z, r: 0.7 * sc }); exCull.push({ o: t, x: x, z: z }); n++;
+  }
+  /* town: streets lined with houses, mosque at the end of the main road */
+  const noise2 = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = 'rgba(' + (Math.random() < 0.5 ? '0,0,0,' : '255,255,255,') + (Math.random() * a).toFixed(3) + ')'; g.fillRect(rnd(0, w), rnd(0, h), rnd(1, 4), rnd(1, 3)); } };
+  const plasterTex = canvasTex(128, 96, (g, w, h) => {
+    g.fillStyle = '#f3efe4'; g.fillRect(0, 0, w, h); noise2(g, w, h, 260, 0.1);
+    g.strokeStyle = 'rgba(80,60,40,.25)'; g.lineWidth = 1; for (let i = 0; i < 4; i++) { let x = rnd(0, w), y = rnd(0, h * 0.7); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += rnd(-6, 6); y += rnd(3, 9); g.lineTo(x, y); } g.stroke(); }
+    g.fillStyle = 'rgba(90,80,68,.30)'; g.fillRect(0, h * 0.8, w, h * 0.2); g.strokeStyle = 'rgba(40,30,20,.35)';
+    for (let x = 0; x < w; x += 22) { g.beginPath(); g.moveTo(x + 6, h * 0.8); g.lineTo(x + 6, h); g.stroke(); } g.beginPath(); g.moveTo(0, h * 0.9); g.lineTo(w, h * 0.9); g.stroke();
+  });
+  const himisTex = canvasTex(128, 96, (g, w, h) => {
+    g.fillStyle = '#efe8d6'; g.fillRect(0, 0, w, h); noise2(g, w, h, 200, 0.08);
+    g.strokeStyle = '#4a2f1a'; g.lineWidth = 5; g.strokeRect(3, 3, w - 6, h - 6);
+    for (const x of [w / 3, 2 * w / 3]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+    g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(w / 3, h / 2); g.moveTo(w, 0); g.lineTo(2 * w / 3, h / 2); g.moveTo(w / 3, h); g.lineTo(2 * w / 3, h / 2); g.stroke();
+  });
+  const roofTex = canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#d8d2c8'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 8; r++) for (let c = -1; c < 9; c++) { const x = c * 16 + (r % 2) * 8, y = r * 16; g.fillStyle = 'rgba(0,0,0,' + (0.04 + Math.random() * 0.1).toFixed(3) + ')'; g.fillRect(x, y, 16, 16); g.strokeStyle = 'rgba(40,20,10,.55)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x + 8, y + 2, 8, 0, Math.PI); g.stroke(); }
+  }, 5, 2);
+  const winTex = canvasTex(64, 80, (g, w, h) => {
+    g.fillStyle = '#e8dcc0'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1d2c4c'; g.beginPath(); g.moveTo(10, h - 8); g.lineTo(10, 34); g.arc(w / 2, 34, 22, Math.PI, 0); g.lineTo(w - 10, h - 8); g.closePath(); g.fill();
+    g.strokeStyle = '#c9b890'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(w / 2, 12); g.lineTo(w / 2, h - 8); g.moveTo(10, 44); g.lineTo(w - 10, 44); g.stroke();
+    g.strokeStyle = 'rgba(160,200,255,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(16, 60); g.lineTo(26, 36); g.stroke();
+  });
+  const doorTex = canvasTex(64, 96, (g, w, h) => {
+    for (let x = 0; x < w; x += 10) { g.fillStyle = (x / 10) % 2 ? '#5a3a20' : '#4e3019'; g.fillRect(x, 0, 10, h); g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(x, 0, 1, h); }
+    g.fillStyle = '#2a2a2a'; for (let y = 14; y < h; y += 22) for (let x = 8; x < w; x += 20) { g.beginPath(); g.arc(x, y, 2, 0, TAU); g.fill(); }
+    g.strokeStyle = '#2a2a2a'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 22); g.lineTo(w, 22); g.moveTo(0, 74); g.lineTo(w, 74); g.stroke();
+  });
+  const bandTex = canvasTex(128, 128, (g, w, h) => {
+    for (let r = 0; r < 8; r++) { g.fillStyle = r % 2 ? '#d9c39a' : '#f2ead4'; g.fillRect(0, r * 16, w, 16); g.strokeStyle = 'rgba(80,60,40,.4)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, r * 16); g.lineTo(w, r * 16); for (let x = (r % 2) * 16; x < w; x += 32) { g.moveTo(x, r * 16); g.lineTo(x, r * 16 + 16); } g.stroke(); }
+    noise2(g, w, h, 300, 0.06);
+  }, 4, 3);
+  const domeTex = canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#a3b8c3'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(30,50,62,.5)'; g.lineWidth = 1.5;
+    for (let y = 0; y < h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    for (let x = 0; x < w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    noise2(g, w, h, 160, 0.07);
+  }, 6, 2);
+  const tx = (map, c) => new THREE.MeshLambertMaterial({ color: c, map: map });
+  const fl = FACLOOK[save.fac] || FACLOOK.osman;
+  const wallCols = [0xffffff, 0xf1e0b4, 0xf7ecd4, 0xe6c898, 0xdcb494], wallMs = wallCols.map((c) => tx(plasterTex, c)), upperMs = wallCols.map((c) => tx(himisTex, c)), roofMs = [0xc2563a, 0x9a6040, 0xd0623a, 0x8a4a34].map((c) => tx(roofTex, c)), shutMs = [0x2f6a4a, 0x2a4a7a, 0x7a2a22].map(L);
+  const woodM = L(0x5a3c20), doorM = tx(doorTex, 0xffffff), glassM = new THREE.MeshLambertMaterial({ color: 0xffffff, map: winTex }), stoneM = L(0x9a948a);
+  const bxG = new THREE.BoxGeometry(1, 1, 1), roofG = new THREE.ConeGeometry(1, 1, 4);
+  const bx = (parent, w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(bxG, mat); m.scale.set(w, h, d); m.position.set(x, y, z); parent.add(m); return m; };
+  const propCylG = new THREE.CylinderGeometry(1, 1, 1, 10), propSphG = new THREE.SphereGeometry(1, 8, 6), plantM = L(0x3f8a3a), lampM = new THREE.MeshBasicMaterial({ color: 0xffd070 }), awnMs = [0xb3261e, 0x2f6fb0, 0x2f8a4a].map(L);
+  function mkHouse(k, ry, x, z) {
+    const w = 5 + (k * 7 % 3), d = 4.6 + (k * 5 % 2) * 0.8, two = k % 3 !== 0, h = new THREE.Group(), wm = wallMs[k % 5], um = upperMs[k % 5], rm = roofMs[k % 4];
+    bx(h, w, 3, d, wm, 0, 1.5, 0);
+    let top = 3;
+    if (two) { bx(h, w + 0.9, 0.25, d + 0.9, woodM, 0, 3.1, 0); bx(h, w + 0.8, 2.6, d + 0.8, um, 0, 4.4, 0); top = 5.7;
+      for (const sx of [-0.3, 0, 0.3]) bx(h, 0.8, 1.0, 0.12, glassM, sx * w, 4.5, (d + 0.8) / 2 + 0.02);
+      bx(h, w + 0.9, 0.12, 0.12, woodM, 0, 4.4, (d + 0.8) / 2 + 0.02); }
+    if (k % 3 === 1) {
+      bx(h, w + 0.5, 0.3, d + 0.5, stoneM, 0, top + 0.15, 0);
+      bx(h, w + 0.5, 0.5, 0.15, wm, 0, top + 0.5, d / 2 + 0.2); bx(h, w + 0.5, 0.5, 0.15, wm, 0, top + 0.5, -d / 2 - 0.2);
+      bx(h, 0.15, 0.5, d + 0.5, wm, w / 2 + 0.2, top + 0.5, 0); bx(h, 0.15, 0.5, d + 0.5, wm, -w / 2 - 0.2, top + 0.5, 0);
+      const tank = new THREE.Mesh(propCylG, woodM); tank.scale.set(0.6, 0.9, 0.6); tank.position.set(-w * 0.25, top + 0.75, 0); h.add(tank);
+      bx(h, 1.3, 0.8, 1.0, rm, w * 0.2, top + 0.7, -d * 0.15);
+    } else {
+      const roof = new THREE.Mesh(roofG, rm); const rr = Math.max(w, d) * 0.82; roof.scale.set(rr, (1.7 + (k % 4) * 0.35) + (two ? 0.3 : 0), rr); roof.rotation.y = Math.PI / 4; roof.position.y = top + 1.05; h.add(roof);
+    }
+    bx(h, 1.1, 2, 0.14, doorM, 0, 1, d / 2 + 0.03);
+    const arch = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.14, 10), doorM); arch.rotation.x = Math.PI / 2; arch.position.set(0, 2, d / 2 + 0.03); h.add(arch);
+    for (const sx of [-0.3, 0.3]) { const wx = sx * w + (sx < 0 ? -0.2 : 0.2); bx(h, 0.8, 1.0, 0.12, glassM, wx, 1.9, d / 2 + 0.02); for (const sd of [-1, 1]) bx(h, 0.26, 1.0, 0.08, shutMs[k % 3], wx + sd * 0.55, 1.9, d / 2 + 0.05); bx(h, 1.0, 0.2, 0.3, woodM, wx, 1.3, d / 2 + 0.16); }
+    bx(h, 1.8, 0.2, 0.7, stoneM, 0, 0.1, d / 2 + 0.38);
+    bx(h, 0.7, 1.5, 0.7, stoneM, w * 0.3, top + 1.1, -d * 0.2);
+    { const v = (k * 5 + (k >> 1) * 3) % 7, fz = d / 2;
+      if (two && v % 3 === 0) { bx(h, w * 0.6, 0.2, 0.9, woodM, 0, 3.6, fz + 0.45); bx(h, w * 0.6, 0.9, 0.1, um, 0, 4.1, fz + 0.88); for (const sx of [-1, 1]) bx(h, 0.1, 0.9, 0.9, woodM, sx * w * 0.3, 4.1, fz + 0.45); }
+      if (v === 0 || v === 4) { for (const bxz of [[w * 0.42, 0.5], [w * 0.42 + 0.7, 0.2]]) { const b = new THREE.Mesh(propCylG, woodM); b.scale.set(0.35, 0.8, 0.35); b.position.set(bxz[0], 0.4, fz + 0.5 + bxz[1]); h.add(b); } }
+      if (v === 1) { const aw = bx(h, 2.2, 0.1, 1.2, awnMs[k % 3], 0, 2.5, fz + 0.65); aw.rotation.x = 0.25; for (const sx of [-1, 1]) { const fp = new THREE.Mesh(propCylG, stoneM); fp.scale.set(0.2, 0.35, 0.2); fp.position.set(sx * 1.4, 0.18, fz + 0.6); h.add(fp); const pl = new THREE.Mesh(propSphG, plantM); pl.scale.set(0.28, 0.28, 0.28); pl.position.set(sx * 1.4, 0.5, fz + 0.6); h.add(pl); } }
+      if (v === 2 || v === 5) { bx(h, 0.7, 0.7, 0.7, woodM, -w * 0.4, 0.35, fz + 0.6); bx(h, 0.6, 0.6, 0.6, woodM, -w * 0.4 - 0.1, 1.0, fz + 0.62); bx(h, 0.7, 0.7, 0.7, woodM, -w * 0.4 + 0.75, 0.35, fz + 0.5); }
+      if (v === 3 || v === 6) { for (const sx of [-1, 1]) { const lp = new THREE.Mesh(propSphG, lampM); lp.scale.set(0.17, 0.22, 0.17); lp.position.set(sx * 1.0, 2.7, fz + 0.2); h.add(lp); bx(h, 0.04, 0.3, 0.04, woodM, sx * 1.0, 2.9, fz + 0.2); }
+        if (v === 6) { const cm = [0xc83a3a, 0x3a6ac8, 0xe8d8a0, 0x3aa86a]; for (let q = 0; q < 4; q++) { const cl = bx(h, 0.5, 0.7, 0.03, L(cm[q]), -w * 0.3 + q * 0.6, top - 0.6 + (q % 2) * 0.1, fz + 0.5); cl.rotation.z = (q % 2 ? 1 : -1) * 0.05; } bx(h, w * 0.7, 0.03, 0.03, woodM, 0, top - 0.25, fz + 0.5); } }
+    }
+    h.position.set(x, 0, z); h.rotation.y = ry; exG.add(h);
+    exObs.push({ x: x, z: z, r: 3.6 }); exCull.push({ o: h, x: x, z: z }); exHouses.push([x, z]);
+  }
+  { let k = 0;
+    for (let z = 15; z <= 70; z += 11.5) { mkHouse(k++, -Math.PI / 2, 8.5, z); mkHouse(k++, Math.PI / 2, -8.5, z + 3); }
+    for (let x = 17; x <= 72; x += 12) { mkHouse(k++, Math.PI, x, 8.5); mkHouse(k++, 0, x + 3, -8.5); mkHouse(k++, Math.PI, -x, 8.5); mkHouse(k++, 0, -x - 3, -8.5); }
+    for (let z = -14; z >= -22; z -= 8) { mkHouse(k++, -Math.PI / 2, 8.5, z); mkHouse(k++, Math.PI / 2, -8.5, z); }
+  }
+  /* street props: barrels, crates, carts, lamp posts, benches, bushes */
+  { const pc = [[ 3.6, 18], [-3.8, 24], [4, 33], [-4, 40], [3.8, 49], [-3.6, 58], [4, 66], [3.5, -16], [-4, -20], [20, 4], [27, -4.2], [36, 4.4], [45, -4.1], [56, 4.2], [-22, 4.2], [-31, -4.2], [-41, 4.3], [-52, -4.2], [-62, 4.2], [10, 14], [-10, 22]];
+    pc.forEach((q, i) => {
+      const g2 = new THREE.Group(), t = i % 5;
+      if (t === 0) { for (let b = 0; b < 3; b++) { const bm = new THREE.Mesh(propCylG, woodM); bm.scale.set(0.38, 0.8, 0.38); bm.position.set(b * 0.8 - 0.4, 0.4, (b % 2) * 0.5); g2.add(bm); bx(g2, 0.8, 0.06, 0.8, stoneM, b * 0.8 - 0.4, 0.82, (b % 2) * 0.5).scale.set(0.74, 0.04, 0.74); } }
+      else if (t === 1) { bx(g2, 0.8, 0.8, 0.8, woodM, 0, 0.4, 0); bx(g2, 0.7, 0.7, 0.7, woodM, 0.9, 0.35, 0.1); bx(g2, 0.6, 0.6, 0.6, woodM, 0.3, 1.1, 0.05); }
+      else if (t === 2) { bx(g2, 2.0, 0.15, 1.1, woodM, 0, 0.7, 0); bx(g2, 2.0, 0.5, 0.1, woodM, 0, 0.95, 0.5); bx(g2, 2.0, 0.5, 0.1, woodM, 0, 0.95, -0.5); for (const sz of [-1, 1]) { const wh = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 6, 14), woodM); wh.position.set(0, 0.45, sz * 0.62); g2.add(wh); } bx(g2, 1.2, 0.5, 0.8, L(0xd8c070), 0, 1.1, 0); bx(g2, 1.0, 0.06, 0.06, woodM, -1.5, 0.7, 0); }
+      else if (t === 3) { bx(g2, 0.12, 3.2, 0.12, woodM, 0, 1.6, 0); bx(g2, 0.7, 0.08, 0.08, woodM, 0.3, 3.1, 0); const lp = new THREE.Mesh(propSphG, lampM); lp.scale.set(0.2, 0.28, 0.2); lp.position.set(0.6, 2.85, 0); g2.add(lp); }
+      else { bx(g2, 1.6, 0.1, 0.5, woodM, 0, 0.5, 0); for (const sx of [-1, 1]) bx(g2, 0.1, 0.5, 0.45, woodM, sx * 0.7, 0.25, 0); bx(g2, 1.6, 0.4, 0.08, woodM, 0, 0.8, -0.22); const bs = new THREE.Mesh(propSphG, plantM); bs.scale.set(0.7, 0.6, 0.7); bs.position.set(1.5, 0.4, 0); g2.add(bs); }
+      g2.position.set(q[0], 0, q[1]); g2.rotation.y = (i * 1.3) % 6.28; exG.add(g2); exCull.push({ o: g2, x: q[0], z: q[1] }); exObs.push({ x: q[0], z: q[1], r: t === 3 ? 0.4 : 0.9 });
+    }); }
+  /* market stalls */
+  let stI = 0;
+  for (const [sx, sz, c1] of [[-12, -5, 0xb3261e], [12, -5, 0x2f6fb0], [-12, 6, 0x2f8a4a], [12, 6, 0xd8a830]]) {
+    const stype = stI++;
+    const st = new THREE.Group();
+    for (const px of [-1.4, 1.4]) for (const pz of [-1, 1]) bx(st, 0.12, 2.4, 0.12, woodM, px, 1.2, pz);
+    for (let q = 0; q < 6; q++) { const a = bx(st, 0.5, 0.08, 2.6, q % 2 ? L(0xf4ecd6) : L(c1), -1.25 + q * 0.5, 2.5 - 0.02 * q, 0); a.rotation.x = 0.0; }
+    bx(st, 2.6, 0.9, 1.0, woodM, 0, 0.45, 0);
+    { const steel = new THREE.MeshPhongMaterial({ color: 0xaab2bc, shininess: 80 }), bronze = new THREE.MeshPhongMaterial({ color: 0x9a6a30, shininess: 60 }), goldM = new THREE.MeshPhongMaterial({ color: 0xd8b04a, shininess: 90 }), leather = L(0x6a4426);
+      const signTex = canvasTex(128, 40, (g, w, h) => { g.fillStyle = '#4a2f1a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d8b04a'; g.lineWidth = 3; g.strokeRect(3, 3, w - 6, h - 6); g.fillStyle = '#f2e2b0'; g.font = 'bold 22px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(['ZIRH', 'KILIÇ & KALKAN', 'YAY & OK', 'MİĞFER'][stype], w / 2, h / 2 + 1); });
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.5), new THREE.MeshBasicMaterial({ map: signTex })); sign.position.set(0, 2.15, 1.32); st.add(sign);
+      if (stype === 0) { for (let q = 0; q < 3; q++) { const x0 = -0.9 + q * 0.9, m = q === 1 ? bronze : steel; bx(st, 0.08, 0.5, 0.08, woodM, x0, 1.15, 0); bx(st, 0.5, 0.55, 0.3, m, x0, 1.55, 0); bx(st, 0.72, 0.14, 0.28, m, x0, 1.8, 0); bx(st, 0.52, 0.12, 0.32, leather, x0, 1.28, 0); const hl = new THREE.Mesh(propSphG, m); hl.scale.set(0.17, 0.2, 0.17); hl.position.set(x0, 2.0, 0); st.add(hl); bx(st, 0.04, 0.12, 0.04, [0xb3261e, 0x2f6fb0, 0xd8a830][q] ? L([0xb3261e, 0x2f6fb0, 0xd8a830][q]) : steel, x0, 2.2, 0); } }
+      else if (stype === 1) { for (let q = 0; q < 5; q++) { const x0 = -1 + q * 0.5, bl = bx(st, 0.07, 1.3, 0.02, steel, x0, 1.6, -0.7); bl.rotation.z = (q - 2) * 0.18; bx(st, 0.3, 0.06, 0.06, goldM, x0 - Math.sin((q - 2) * 0.18) * 0.7 + 0, 1.0 + (q % 2) * 0.02, -0.7); }
+        for (let q = 0; q < 3; q++) { const sh = new THREE.Mesh(propCylG, [steel, bronze, L([0xb3261e, 0x2f6fb0, 0x2f8a4a][q])][q % 3]); sh.scale.set(0.42, 0.06, 0.42); sh.rotation.x = Math.PI / 2; sh.position.set(-0.8 + q * 0.8, 1.35, 0.55); st.add(sh); const bs = new THREE.Mesh(propSphG, goldM); bs.scale.set(0.1, 0.1, 0.05); bs.position.set(-0.8 + q * 0.8, 1.35, 0.6); st.add(bs); } }
+      else if (stype === 2) { for (let q = 0; q < 3; q++) { const bw = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 6, 16, Math.PI), leather); bw.position.set(-0.9 + q * 0.9, 1.05, -0.2); bw.rotation.z = -Math.PI / 2 + (q - 1) * 0.15; st.add(bw); bx(st, 0.012, 1.0, 0.012, goldM, -0.9 + q * 0.9 + 0.0, 1.05, -0.2); }
+        for (const x0 of [-0.9, 0.9]) { const qv = new THREE.Mesh(propCylG, leather); qv.scale.set(0.14, 0.6, 0.14); qv.position.set(x0, 1.2, 0.35); st.add(qv); for (let a = 0; a < 5; a++) bx(st, 0.02, 0.35, 0.02, steel, x0 - 0.06 + a * 0.03, 1.6, 0.35); } for (let a = 0; a < 6; a++) bx(st, 0.02, 0.02, 0.9, woodM, -0.25 + a * 0.1, 0.96, 0.1); }
+      else { for (let q = 0; q < 5; q++) { const x0 = -1 + q * 0.5, m = q % 2 ? bronze : steel, hl = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 6, 0, TAU, 0, Math.PI / 2), m); hl.position.set(x0, 0.92, 0.1); st.add(hl); bx(st, 0.04, 0.16, 0.04, goldM, x0, 1.2, 0.1); bx(st, 0.3, 0.03, 0.03, steel, x0, 0.98, 0.3); }
+        for (let q = 0; q < 2; q++) { const sh = new THREE.Mesh(propCylG, steel); sh.scale.set(0.38, 0.05, 0.38); sh.rotation.x = Math.PI / 2; sh.position.set(-0.5 + q * 1.0, 1.55, -0.7); st.add(sh); } bx(st, 2.0, 0.5, 0.05, L(0x6a7076), 0, 1.5, -0.9); }
+    }
+    st.position.set(sx, 0, sz); st.rotation.y = sx < 0 ? Math.PI / 2 : -Math.PI / 2; exG.add(st); exObs.push({ x: sx, z: sz, r: 1.8 }); exStalls.push([sx, sz]);
+  }
+  /* mosque */
+  {
+    const m = new THREE.Group(), stone = tx(bandTex, 0xffffff), lead = new THREE.MeshPhongMaterial({ color: 0xffffff, map: domeTex, shininess: 55 }), gold = new THREE.MeshPhongMaterial({ color: 0xd8b04a, shininess: 90 }), dk = new THREE.MeshLambertMaterial({ color: 0x1c2438, emissive: 0x060a14 });
+    const dome = (r, x, y, z, mat) => { const d = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 10, 0, TAU, 0, Math.PI / 2), mat || lead); d.position.set(x, y, z); m.add(d); return d; };
+    const finial = (x, y, z, sc) => { const a = new THREE.Mesh(new THREE.SphereGeometry(0.22 * sc, 8, 6), gold); a.position.set(x, y, z); m.add(a); const cr = new THREE.Mesh(new THREE.TorusGeometry(0.34 * sc, 0.06 * sc, 6, 14, 4.8), gold); cr.position.set(x, y + 0.7 * sc, z); cr.rotation.z = 0.7; m.add(cr); };
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 40), L(0xbdb39c)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.03, 6); m.add(floor);
+    bx(m, 16, 8, 14, stone, 0, 4, -8);
+    for (let q = 0; q < 4; q++) for (const sx of [-8.05, 8.05]) { bx(m, 0.1, 2.2, 1.0, dk, sx, 2.6, -13 + q * 3.4); bx(m, 0.1, 1.3, 0.9, dk, sx, 5.8, -13 + q * 3.4); }
+    for (let q = 0; q < 4; q++) bx(m, 1.0, 2.2, 0.1, dk, -5.4 + q * 3.6, 2.6, -15.05);
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(5.3, 5.7, 2.6, 16), stone); drum.position.y = 9.3; m.add(drum);
+    for (let q = 0; q < 8; q++) { const a = q * TAU / 8; const w = bx(m, 0.9, 1.2, 0.1, dk, Math.sin(a) * 5.45, 9.4, -8 + Math.cos(a) * 5.45); w.rotation.y = a; w.position.z = -8 + Math.cos(a) * 5.45; }
+    drum.position.z = -8; dome(5.4, 0, 10.6, -8); finial(0, 16.2, -8, 1.6);
+    for (const [cx, cz] of [[-6.2, -3], [6.2, -3], [-6.2, -13], [6.2, -13]]) { dome(2.6, cx, 8, cz); finial(cx, 10.7, cz, 0.8); }
+    dome(3.4, 0, 8, -2.2).scale.set(1.5, 0.9, 1); 
+    bx(m, 13, 5, 3.2, stone, 0, 2.5, 0.4);
+    for (let q = -1; q <= 1; q++) { bx(m, 2.4, 3.4, 0.12, dk, q * 3.8, 1.8, 2.05); const ar = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.12, 14), dk); ar.rotation.x = Math.PI / 2; ar.position.set(q * 3.8, 3.5, 2.05); m.add(ar); dome(1.7, q * 3.8, 5, 0.4); }
+    for (let q = -1; q <= 1; q++) { const ao = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.1, 6, 16, Math.PI), gold); ao.position.set(q * 3.8, 3.5, 2.12); m.add(ao); }
+    for (const sx of [-1, 1]) {
+      const mx = sx * 10;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.85, 21, 12), stone); shaft.position.set(mx, 10.5, 1); m.add(shaft);
+      for (const by of [14, 18.2]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.2, 0.4, 12), stone); b.position.set(mx, by, 1); m.add(b); const rl = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.07, 6, 16), gold); rl.rotation.x = Math.PI / 2; rl.position.set(mx, by + 0.55, 1); m.add(rl); }
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.95, 5, 12), lead); cap.position.set(mx, 23.7, 1); m.add(cap); finial(mx, 26.5, 1, 1.1);
+      exObs.push({ x: mx, z: -40 + 1, r: 1.3 });
+    }
+    for (const sx of [-1, 1]) for (let q = 0; q < 6; q++) { const pz = 4 + q * 2.8; const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 3.4, 8), stone); pl.position.set(sx * 14.5, 1.7, pz); m.add(pl); exObs.push({ x: sx * 14.5, z: -40 + pz, r: 0.5 }); if (q < 5) dome(1.4, sx * 14.5, 3.5, pz + 1.4); }
+    for (const sx of [-1, 1]) bx(m, 2.6, 0.25, 15, stone, sx * 14.5, 3.4, 11);
+    for (const sx of [-1, 1]) { const gp = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 6, 10), stone); gp.position.set(sx * 3.5, 3, 20); m.add(gp); finial(sx * 3.5, 6.4, 20, 0.8); exObs.push({ x: sx * 3.5, z: -40 + 20, r: 0.9 }); }
+    bx(m, 8, 1.2, 1.4, stone, 0, 5.4, 20);
+    m.position.set(0, 0, -40); exG.add(m); exObs.push({ x: 0, z: -48, r: 9.5 }, { x: 0, z: -42, r: 4.5 }); exCull.push({ o: m, x: 0, z: -40, big: true }); exMosque = [0, -40];
+  }
+  /* well */
+  { const w = new THREE.Group(); const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.4, 1.0, 14), L(0x8d8a82)); ring.position.y = 0.5; w.add(ring);
+    for (const sx of [-1, 1]) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 0.15), L(0x5a3c20)); po.position.set(sx * 1.1, 1.8, 0); w.add(po); }
+    const rf = new THREE.Mesh(new THREE.ConeGeometry(1.8, 0.9, 4), L(0x8a3a2a)); rf.rotation.y = Math.PI / 4; rf.position.y = 3.2; w.add(rf);
+    w.position.set(4, 0, 4); exG.add(w); exObs.push({ x: 4, z: 4, r: 1.6 }); }
+  /* mountains */
+  for (let k = 0; k < 16; k++) {
+    const a = k * TAU / 16 + rnd(-0.1, 0.1), d = rnd(150, 168), h = rnd(32, 58), r = rnd(24, 38);
+    const mt = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), L(0x7a8594)); mt.position.set(Math.sin(a) * d, h / 2 - 1, Math.cos(a) * d); exG.add(mt);
+    const sn = new THREE.Mesh(new THREE.ConeGeometry(r * 0.38, h * 0.3, 7), L(0xf2f5f8)); sn.position.set(mt.position.x, h * 0.85 - 1, mt.position.z); exG.add(sn);
+  }
+  /* villagers */
+  const look = save.fac && save.fac !== 'osman' ? save.fac : null;
+  for (let i = 0; i < 9; i++) {
+    const parts = makeEnemy(fl.tints[i % fl.tints.length], i % 2, fl.accent, look);
+    for (const m of parts.sword) m.visible = false;
+    const along = rnd(-10, 62), side = (i % 3 === 0) ? 1 : 0, hx = side ? along : rnd(-1.8, 1.8), hz = side ? rnd(-1.8, 1.8) : along;
+    parts.g.position.set(hx, 0, hz); exG.add(parts.g);
+    exFolk.push({ g: parts.g, legL: parts.legL, legR: parts.legR, hx: hx, hz: hz, tx: hx, tz: hz, wait: rnd(0, 4), yaw: rnd(0, TAU), walk: rnd(0, 6), road: side ? 'x' : 'z' });
+  }
+  /* sheep */
+  const woolM = L(0xf2efe6), faceM = L(0x2a2420), legM = L(0x3a3430);
+  for (let i = 0; i < 9; i++) {
+    const sh = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), woolM); body.scale.set(1.2, 0.9, 1.5); body.position.y = 0.8; sh.add(body);
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), faceM); hd.position.set(0, 0.95, 0.8); sh.add(hd);
+    for (const sx of [-0.25, 0.25]) for (const sz of [-0.4, 0.4]) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 5), legM); lg.position.set(sx, 0.25, sz); sh.add(lg); }
+    const a = rnd(0, TAU), d = rnd(60, 100), hx = Math.sin(a) * d, hz = Math.cos(a) * d;
+    if (Math.abs(hx) < 16 || Math.abs(hz) < 16) { sh.position.set(hx + 20, 0, hz + 20); } else sh.position.set(hx, 0, hz);
+    exG.add(sh); exSheep.push({ g: sh, hx: sh.position.x, hz: sh.position.z, tx: sh.position.x, tz: sh.position.z, wait: rnd(0, 5) });
+  }
+  /* coins */
+  const coinG = new THREE.CylinderGeometry(0.4, 0.4, 0.07, 18), coinM = new THREE.MeshPhongMaterial({ color: 0xe0b840, shininess: 90, emissive: 0x3a2a00 });
+  for (let i = 0; i < 26; i++) {
+    const g = new THREE.Group(), d = new THREE.Mesh(coinG, coinM); d.rotation.x = Math.PI / 2; g.add(d);
+    const c = { g: g, t: 0, on: true, ph: rnd(0, 6) }; exCoins.push(c); exG.add(g); exMoveCoin(c);
+  }
+}
+function exMoveCoin(c) {
+  for (let k = 0; k < 40; k++) {
+    const a = rnd(0, TAU), d = rnd(6, 112), x = Math.sin(a) * d, z = Math.cos(a) * d;
+    if (exObs.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + 1.2)) continue;
+    c.g.position.set(x, 1, z); break;
+  }
+  c.on = true; c.g.visible = true;
+}
+function exWander(o, dt, speed, spread) {
+  let moving = 0;
+  if (o.wait > 0) { o.wait -= dt; }
+  else {
+    const dx = o.tx - o.g.position.x, dz = o.tz - o.g.position.z, d = Math.hypot(dx, dz);
+    if (d < 0.4) { o.wait = rnd(2, 6); const a = rnd(0, TAU), r = rnd(2, spread); o.tx = o.hx + Math.sin(a) * r; o.tz = o.hz + Math.cos(a) * r; }
+    else { o.g.position.x += dx / d * speed * dt; o.g.position.z += dz / d * speed * dt; o.yaw = angleLerp(o.yaw === undefined ? 0 : o.yaw, Math.atan2(dx, dz), Math.min(1, dt * 5)); o.g.rotation.y = o.yaw; moving = 1; }
+  }
+  return moving;
+}
+function drawMini() {
+  const cv = $('miniMap'); if (!cv || !cv.getContext) return;
+  const c = cv.getContext('2d'); if (!c) return;
+  const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, k = (W / 2 - 4) / EX.R, ox = EX.x, oz = EX.z;
+  c.clearRect(0, 0, W, H);
+  c.save(); c.beginPath(); c.arc(cx, cy, W / 2 - 2, 0, TAU); c.clip();
+  c.fillStyle = '#4d7a38'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = '#b39a68'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, 0); c.lineTo(cx, H); c.moveTo(0, cy); c.lineTo(W, cy); c.stroke();
+  c.fillStyle = '#e8a030'; for (const q of exStalls) c.fillRect(cx + q[0] * k - 2.5, cy + q[1] * k - 2.5, 5, 5);
+  c.fillStyle = '#e8dcc0'; for (const h of exHouses) c.fillRect(cx + h[0] * k - 2, cy + h[1] * k - 2, 4, 4);
+  if (exMosque) { c.fillStyle = '#d8b04a'; c.beginPath(); c.arc(cx + exMosque[0] * k, cy + exMosque[1] * k, 5, 0, TAU); c.fill(); c.fillStyle = '#74909e'; c.beginPath(); c.arc(cx + exMosque[0] * k, cy + exMosque[1] * k, 3, 0, TAU); c.fill(); }
+  c.fillStyle = '#ffd84a'; for (const q of exCoins) if (q.on) { c.beginPath(); c.arc(cx + q.g.position.x * k, cy + q.g.position.z * k, 1.8, 0, TAU); c.fill(); }
+  c.fillStyle = '#ffffff'; for (const f of exFolk) { c.beginPath(); c.arc(cx + f.g.position.x * k, cy + f.g.position.z * k, 1.5, 0, TAU); c.fill(); }
+  const px = cx + (P.pos.x - ox) * k, pz = cy + (P.pos.z - oz) * k, ang = Math.atan2(-Math.cos(P.yaw), -Math.sin(P.yaw));
+  c.translate(px, pz); c.rotate(ang); c.fillStyle = '#e0463c'; c.strokeStyle = '#fff'; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(7, 0); c.lineTo(-5, 4.5); c.lineTo(-2.5, 0); c.lineTo(-5, -4.5); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+  c.fillStyle = '#fff6dc'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.fillText('K', cx, 13);
+}
+function exploreUpdate(dt) {
+  if (!exG) return;
+  const ox = EX.x, oz = EX.z, lx = P.pos.x - ox, lz = P.pos.z - oz, r = Math.hypot(lx, lz);
+  if (r > EX.R) { P.pos.x = ox + lx / r * EX.R; P.pos.z = oz + lz / r * EX.R; }
+  for (const o of exObs) {
+    const dx = P.pos.x - (ox + o.x), dz = P.pos.z - (oz + o.z), d = Math.hypot(dx, dz), m = o.r + 0.5;
+    if (d < m && d > 0.001) { P.pos.x += dx / d * (m - d); P.pos.z += dz / d * (m - d); }
+  }
+  exT -= dt; exCullT -= dt; exMiniT -= dt;
+  { let near = false; for (const q of exStalls) if (Math.hypot(ox + q[0] - P.pos.x, oz + q[1] - P.pos.z) < 4) { near = true; break; } const mb = $('marketBtn'); if (mb.hidden === near) mb.hidden = !near; }
+  if (exCullT <= 0) {
+    exCullT = 0.4;
+    for (const c of exCull) { const d = Math.hypot(ox + c.x - P.pos.x, oz + c.z - P.pos.z); c.o.visible = d < (c.big ? 190 : 120); }
+    for (const f of exFolk) f.g.visible = Math.hypot(ox + f.g.position.x - P.pos.x, oz + f.g.position.z - P.pos.z) < 100;
+  }
+  if (exMiniT <= 0) { exMiniT = 0.12; drawMini(); }
+  for (const f of exFolk) {
+    const mv = exWander(f, dt, 1.3, 6); f.walk += dt * mv * 7;
+    f.legL.rotation.x = Math.sin(f.walk) * 0.6 * mv; f.legR.rotation.x = -Math.sin(f.walk) * 0.6 * mv;
+    const pd = Math.hypot(ox + f.g.position.x - P.pos.x, oz + f.g.position.z - P.pos.z);
+    if (pd < 3.2 && exT <= 0) { exT = 7; toast(EX_LINES[Math.floor(Math.random() * EX_LINES.length)], 2000); }
+    if (pd < 1.2 && pd > 0.001) { f.g.position.x += (ox + f.g.position.x - P.pos.x) / pd * 0.05; f.g.position.z += (oz + f.g.position.z - P.pos.z) / pd * 0.05; }
+  }
+  for (const sh of exSheep) exWander(sh, dt, 0.7, 9);
+  for (const c of exCoins) {
+    if (!c.on) { c.t -= dt; if (c.t <= 0) exMoveCoin(c); continue; }
+    c.g.rotation.y += dt * 3; c.g.position.y = 1 + Math.sin(time * 2 + c.ph) * 0.12;
+    if (Math.hypot(ox + c.g.position.x - P.pos.x, oz + c.g.position.z - P.pos.z) < 1.7) { c.on = false; c.g.visible = false; c.t = rnd(15, 30); earn(8); }
+  }
+}
+
 /* ---------- chest mode ---------- */
 let mode = 'battle';
 const CHEST_TIME = 60, CHEST_MAX = 5;
@@ -2253,6 +2781,7 @@ function updateChests(dt) {
   }
 }
 function toMenu() {
+  if (exG) exG.visible = false;
   mpClose(); coop = ''; clearAllies(); clearSiege(); setRiding(false);
   for (const e of enemies) scene.remove(e.g);
   enemies.length = 0;
@@ -2273,6 +2802,7 @@ nameInput.addEventListener('input', () => { save.name = cleanName(nameInput.valu
 const hudEls = { hpFill: $('hpFill'), hpNum: $('hpNum'), waveTxt: $('waveTxt'), foeTxt: $('foeTxt') };
 let toastTimer = 0;
 const WEATHERS = {
+  gunduz: { name: 'Güneşli gün', fog: 0xbcd6ee, near: 70, far: 210, sky: 0xffffff, hemi: 1.25, hc: 0xffffff, moon: 0.95, mc: 0xfff2d6, day: true },
   gece: { name: 'Ay ışıklı gece', fog: 0x2b2038, near: 30, far: 110, sky: 0xffffff, hemi: 0.95, hc: 0x9aa0d0, moon: 0.55, mc: 0xb4c0ff },
   gunbatimi: { name: 'Gün batımı', fog: 0x6b3a2e, near: 35, far: 120, sky: 0xffa070, hemi: 1.1, hc: 0xffbb88, moon: 0.9, mc: 0xff9a55 },
   sis: { name: 'Yoğun sis', fog: 0x7d8490, near: 5, far: 42, sky: 0x8a909c, hemi: 0.95, hc: 0xb0b8c4, moon: 0.3, mc: 0xc8d0dc },
@@ -2284,7 +2814,7 @@ function setWeather(w, quiet) {
   const W = WEATHERS[w]; weather = w;
   scene.fog.color.setHex(W.fog); scene.fog.near = W.near; scene.fog.far = W.far;
   renderer.setClearColor(W.fog);
-  sky.material.color.setHex(W.sky);
+  sky.material.color.setHex(W.sky); sky.visible = !W.day;
   hemiL.color.setHex(W.hc); hemiL.intensity = W.hemi; moonLight.color.setHex(W.mc); moonLight.intensity = W.moon;
   if (W.rain && !rainMesh) {
     const N = 500; rainPos = new Float32Array(N * 6);
@@ -2329,7 +2859,7 @@ function spawnRound() {
   phase = 'play';
   if (coop === 'host') coopRoundStart();
   const C = levelCfg(level), boss = isBoss(level) && round === 3, B = boss ? bossOf(level) : null;
-  const bonusE = Math.floor(save.lv.army / 2) + (coop ? 2 : 0);
+  const bonusE = Math.floor(Math.max(0, save.lv.army - 2) / 2) + (coop ? 2 : 0);
   const total = boss ? 1 + Math.min(2 + Math.floor(level / 15), 4) + bonusE : Math.min(12, Math.max(2, C.n - 1 + (round - 1)) + bonusE);
   for (let i = 0; i < total; i++) {
     const isB = boss && i === 0;
@@ -2394,6 +2924,7 @@ function resetGame() {
   P.pos.set(0, 0, 8); P.yaw = 0; P.pitch = 0; P.hp = maxHp; P.dead = false; P.deadT = 0;
   if (mode === 'mp' && !mpS.host) { P.pos.set(0, 0, -8); P.yaw = Math.PI; }
   if (mode === 'cg') { P.pos.set(3, 0, 8); round = 1; }
+  if (mode === 'explore') { P.pos.set(EX.x, 0, EX.z + 52); }
   P.atkT = -1; P.cd = 0; P.blockAmt = 0; P.shake = 0; P.kick = 0; P.bob = 0;
   P.y = 0; P.vy = 0; P.dashT = 0; P.dashCd = 0;
   kills = 0; elapsed = 0; overT = -1; runCoins = 0; paused = false; phase = 'play';
@@ -2405,6 +2936,7 @@ function resetGame() {
     toast('60 saniyen var. Sandığa kılıçla vur ya da yanına git.', 4200);
   } else if (mode === 'mp') { toast('Düello! Rakibini yen.', 3000); }
   else if (mode === 'cg') { toast('Takım savaşı! Arkadaşınla omuz omuza savaş.', 3500); }
+  else if (mode === 'explore') { buildExplore(); toast('Açık dünya! Köyü gez, altınları topla. Sağ üstten çıkabilirsin.', 4200); }
   else { if (mode === 'battle' && campTarget && provOwner(campTarget) !== '') buildSiege(); startLevel(); }
 }
 function showOver(title, text, btn) {
@@ -2427,18 +2959,20 @@ function lose() {
 function die() { P.dead = true; P.deadT = 0; overT = 1.3; sfx.lose(); }
 function startGame(m, lv) {
   coop = m === 'coop' ? 'host' : m === 'cg' ? 'guest' : '';
-  mode = m === 'chest' ? 'chest' : m === 'mp' ? 'mp' : m === 'cg' ? 'cg' : 'battle';
+  mode = m === 'chest' ? 'chest' : m === 'mp' ? 'mp' : m === 'cg' ? 'cg' : m === 'explore' ? 'explore' : 'battle';
   initAudio();
   if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) { /* ignore */ } }
   level = mode === 'battle' ? (lv ? Math.max(1, lv) : clamp(selLevel, 1, save.level)) : 1;
   if (mode !== 'battle' || coop) campTarget = null;
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (err) { /* ignore */ }
+  if (exG) exG.visible = false;
   resetGame();
-  musicStart(mode === 'battle' && isBoss(level) ? 'boss' : 'battle');
-  ulti = 0; ultiShown = -1; ultiMul = (save.abil.mehter ? 1.2 : 1) * (heroId() === 'yavuz' ? 1.6 : 1); $('ultiBtn').hidden = mode !== 'battle' || !!coop;
+  $('exitBtn').hidden = mode !== 'explore'; $('miniMap').hidden = mode !== 'explore'; $('marketBtn').hidden = true;
+  musicStart(mode === 'explore' ? 'menu' : mode === 'battle' && isBoss(level) ? 'boss' : 'battle');
+  ulti = 0; ultiShown = -1; ultiMul = (save.abil.mehter ? 1.2 : 1) * (heroKind() === 'yavuz' ? 1.6 : 1); $('ultiBtn').hidden = mode !== 'battle' || !!coop;
   $('bowBtn').hidden = !(save.abil.bow && mode === 'battle' && !coop); $('horseBtn').hidden = !(save.abil.horse && mode === 'battle' && !coop);
   armyHold = false; $('armyBtn').textContent = 'İLERİ'; $('armyBtn').classList.remove('on'); $('armyBtn').hidden = mode !== 'battle' || !!coop;
-  setWeather(mode === 'battle' || mode === 'cg' ? null : 'gece');
+  setWeather(mode === 'explore' ? 'gunduz' : mode === 'battle' || mode === 'cg' ? null : 'gece');
   show(null); refreshCoins();
   $('hud').hidden = false; $('pad').hidden = false; $('cross').hidden = false;
   menu = false; running = true;
@@ -2449,7 +2983,7 @@ function startGame(m, lv) {
 let siege = false, gate = null, cat = null, riding = false, rideK = 0, bowCd = 0, hoofT = 0;
 const siegeObjs = [], rocks = [], arrowsP = [], arrowsE = [];
 const woodM = new THREE.MeshLambertMaterial({ color: 0x6b4423 }), ironM = new THREE.MeshLambertMaterial({ color: 0x3a3a40 }), rockM = new THREE.MeshLambertMaterial({ color: 0x6a6560 });
-const arrowGeo = new THREE.BoxGeometry(0.05, 0.05, 1.0), arrowMP = new THREE.MeshBasicMaterial({ color: 0xe8d8a0 }), arrowME = new THREE.MeshBasicMaterial({ color: 0xd04030 });
+const arrowGeo = new THREE.BoxGeometry(0.03, 0.03, 0.9), arrowMP = new THREE.MeshLambertMaterial({ color: 0xcdb98a }), arrowME = new THREE.MeshLambertMaterial({ color: 0x5a3a22 });
 const ringGeo = new THREE.RingGeometry(2.6, 3.2, 32);
 const horseMat = new THREE.MeshLambertMaterial({ color: 0x5a3a22 }), maneMat = new THREE.MeshLambertMaterial({ color: 0x1c1410 });
 const horseG = new THREE.Group();
@@ -2480,16 +3014,8 @@ function buildSiege() {
   const lintel = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.7, 0.8), rockM); lintel.position.y = 4.4; g.add(lintel);
   addS(g);
   gate = { g: g, gm: gm, x: 0, z: gz, hp: 0, maxHp: 8 + Math.min(8, Math.floor(level / 3)), active: false, fall: -1, shake: 0 };
-  const cx = 15, cz = -14, cg = new THREE.Group(); cg.position.set(cx, 0, cz); cg.rotation.y = Math.atan2(-cx, -cz);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.5, 3.4), woodM); base.position.y = 0.7; cg.add(base);
-  for (const sx of [-1.3, 1.3]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.25, 12), woodM); w.rotation.z = Math.PI / 2; w.position.set(sx, 0.55, 0.9); cg.add(w); const w2 = w.clone(); w2.position.z = -0.9; cg.add(w2); }
-  const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.8, 0.3), woodM); post.position.set(0, 1.5, 0); cg.add(post);
-  const armG = new THREE.Group(); armG.position.set(0, 2.2, 0);
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 3.8), woodM); arm.position.z = 0.4; armG.add(arm);
-  const bask = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.7), ironM); bask.position.z = 2.2; armG.add(bask);
-  cg.add(armG); armG.rotation.x = -0.9; addS(cg);
-  cat = { x: cx, z: cz, arm: armG, t: 5, anim: -1 };
-  toast('KUŞATMA! Kale surları seni vuracak. Kırmızı halkadan kaç.', 3600);
+  cat = null;
+  toast('KUŞATMA! Surlardaki okçular seni vuracak. Kapıya ulaş.', 3600);
 }
 function playerArrowHit(dmg) {
   if (P.hp <= 0) return;
@@ -2505,10 +3031,10 @@ function fireArrow(list, mat, ox, oy, oz, dx, dy, dz, spd, dmg) {
 }
 function tryBow() {
   if (!running || paused || P.dead || !save.abil.bow || bowCd > 0 || mode !== 'battle' || coop) return;
-  bowCd = heroId() === 'barbaros' ? 0.85 : 1.2;
+  bowCd = heroKind() === 'barbaros' ? 0.85 : 1.2;
   const cp = Math.cos(P.pitch), eyeY = 1.7 + 0.12 * save.lv.boy + P.y - 0.15 + (riding ? 0.55 : 0);
   const dx = -Math.sin(P.yaw) * cp, dy = Math.sin(P.pitch), dz = -Math.cos(P.yaw) * cp;
-  fireArrow(arrowsP, arrowMP, P.pos.x + dx * 0.8, eyeY, P.pos.z + dz * 0.8, dx, dy, dz, 34, heroId() === 'barbaros' ? 3 : 2);
+  fireArrow(arrowsP, arrowMP, P.pos.x + dx * 0.8, eyeY, P.pos.z + dz * 0.8, dx, dy, dz, 34, heroKind() === 'barbaros' ? 3 : 2);
   tone(520, 'triangle', 0.12, 0.2, -320); noise(0.1, 0.12, 'highpass', 3000, 1500);
 }
 function setRiding(on) {
@@ -2564,14 +3090,33 @@ function fireEnemyArrow(e) {
 function updateArcher(e, dt) {
   const g = e.g, dx = P.pos.x - g.position.x, dz = P.pos.z - g.position.z;
   e.yaw = angleLerp(e.yaw, Math.atan2(dx, dz), Math.min(1, dt * 6)); g.rotation.y = e.yaw;
-  if (e.state === 'stagger') { e.aim = 0; e.t += dt; if (e.t >= e.stagger) { e.state = 'move'; e.cd = 1; } e.armR.rotation.x = -2.2; }
+  if (e.state === 'stagger') { e.aim = 0; if (e.arrowM) e.arrowM.visible = false; e.t += dt; if (e.t >= e.stagger) { e.state = 'move'; e.cd = 1; } e.armR.rotation.x = -2.2; }
   else if (!P.dead) {
     if (e.aim > 0) {
-      e.aim -= dt; e.armR.rotation.x = -1.7; e.blade.emissive.setRGB(0.75, 0.12, 0.08);
-      if (e.aim <= 0) { if (e.cannon) { fireCannon(e); e.cd = rnd(4.5, 6.5); } else { fireEnemyArrow(e); e.cd = rnd(2.4, 3.6); } e.blade.emissive.setRGB(0, 0, 0); }
+      e.aim -= dt; e.armR.rotation.x = -1.7; if (e.arrowM) e.arrowM.visible = true;
+      if (e.aim <= 0) { if (e.arrowM) e.arrowM.visible = false; if (e.cannon) { fireCannon(e); e.cd = rnd(4.5, 6.5); } else { fireEnemyArrow(e); e.cd = rnd(2.4, 3.6); } }
     } else { e.cd -= dt; e.armR.rotation.x = -0.55; if (e.cd <= 0) e.aim = e.cannon ? 1.3 : 0.9; }
   }
   e.legL.rotation.x = 0; e.legR.rotation.x = 0;
+}
+function giveBow(parts) {
+  for (const m of parts.sword) m.visible = false;
+  const wood = new THREE.MeshLambertMaterial({ color: 0x6a4a28 }), str = new THREE.MeshLambertMaterial({ color: 0xe8e0c8 });
+  parts.mats.push(wood);
+  const grp = new THREE.Group(), pts = [];
+  for (let k = 0; k <= 8; k++) { const t = k / 4 - 1; pts.push([-0.62 - (1 - t * t) * 0.13, t * 0.5]); }
+  for (let k = 0; k < 8; k++) {
+    const a = pts[k], b = pts[k + 1], dy = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dy, dz);
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, len + 0.01, 6), wood);
+    seg.position.set(0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); seg.rotation.x = Math.atan2(dz, dy); grp.add(seg);
+  }
+  const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1.0, 4), str); sl.rotation.x = Math.PI / 2; sl.position.set(0, -0.62, 0); grp.add(sl);
+  const arrow = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.75, 5), new THREE.MeshLambertMaterial({ color: 0xcdb98a })); shaft.position.y = -0.62; arrow.add(shaft);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.08, 6), new THREE.MeshLambertMaterial({ color: 0x8d949c })); tip.position.y = -1.03; tip.rotation.x = Math.PI; arrow.add(tip);
+  arrow.visible = false; grp.add(arrow);
+  parts.armR.add(grp);
+  return arrow;
 }
 function spawnArchers() {
   if (!siege) return;
@@ -2582,16 +3127,17 @@ function spawnArchers() {
     do { const a = rnd(0, TAU); x = Math.sin(a) * (ARENA_R - 1.6); z = Math.cos(a) * (ARENA_R - 1.6); tries++; }
     while ((Math.hypot(x - P.pos.x, z - P.pos.z) < 14 || Math.hypot(x, z + ARENA_R - 0.8) < 6) && tries < 40);
     parts.g.position.set(x, 0, z);
+    const arrowM = giveBow(parts);
     const yaw = Math.atan2(P.pos.x - x, P.pos.z - z); parts.g.rotation.y = yaw; scene.add(parts.g);
     enemies.push({
-      g: parts.g, mats: parts.mats, blade: parts.blade, legL: parts.legL, legR: parts.legR, armR: parts.armR, armL: parts.armL, cape: parts.cape,
+      g: parts.g, mats: parts.mats, blade: parts.blade, legL: parts.legL, legR: parts.legR, armR: parts.armR, armL: parts.armL, cape: parts.cape, arrowM: arrowM,
       hp: C.hp, maxHp: C.hp, boss: false, name: '', range: 0, speed: 0, windup: 1, dmg: C.dmg, archer: true, aim: 0,
       state: 'move', wait: 0, t: 0, cd: rnd(1.2, 2.8), stagger: 0.5, hitDone: false, yaw: yaw, strafe: 1, walk: 0, flash: 0, kx: 0, kz: 0
     });
   }
 }
 function hitGate() {
-  gate.hp -= ((save.skin === 'ejder' || save.skin === 'balta') ? 2 : 1) * (heroId() === 'fatih' ? 2 : 1); gate.shake = 1; sfx.hit(); shake(0.5);
+  gate.hp -= ((save.skin === 'ejder' || save.skin === 'balta') ? 2 : 1) * (heroKind() === 'fatih' ? 2 : 1); gate.shake = 1; sfx.hit(); shake(0.5);
   burst(gate.x + rnd(-1.5, 1.5), 1.8, gate.z + 1, 14, 3.5);
   if (gate.hp <= 0) { gate.fall = 0; toast('KAPI YIKILDI!', 1600); noise(0.8, 0.5, 'lowpass', 600, 80); onLevelCleared(); }
 }
@@ -2688,7 +3234,6 @@ function castUlti() {
 function pickType() {
   if (level < 2) return 'kilic';
   const r = Math.random(), tc = enemies.filter((x) => x.type === 'topcu').length;
-  if (level >= 8 && tc < 2 && r < 0.12 && !coop) return 'topcu';
   if (level >= 6 && r < 0.28) return 'suvari';
   if (level >= 4 && r < 0.46) return 'kalkanli';
   if (level >= 2 && r < 0.62) return 'mizrak';
@@ -2801,21 +3346,22 @@ function reviveAllies() {
 function spawnAllies() {
   clearAllies();
   if (mode !== 'battle' || coop) return;
+  const C = levelCfg(level);
   const hid = heroId(), hd = hid && HEROES.find((x) => x.id === hid), n = save.lv.army + (hd ? 1 : 0), fl = FACLOOK[save.fac] || FACLOOK.osman, look = save.fac && save.fac !== 'osman' ? save.fac : null;
   const bx = Math.sin(P.yaw), bz = Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   for (let i = 0; i < n; i++) {
     const isH = !!hd && i === n - 1;
-    const parts = isH ? makeEnemy(hd.tint, 2, hd.accent) : makeEnemy(fl.tints[i % fl.tints.length], i % 2, fl.accent, look);
-    const off = (i - (n - 1) / 2) * 1.6, back = 3 + (i % 2) * 1.3;
+    const parts = isH ? makeEnemy(hd.tint, 2, hd.accent, hd.look || null) : makeEnemy(fl.tints[i % fl.tints.length], i % 2, fl.accent, look);
+    const off = (i - (n - 1) / 2) * Math.min(1.6, 14 / n), back = 3 + (i % 3) * 1.3;
     parts.g.position.set(P.pos.x + bx * back + rx * off, 0, P.pos.z + bz * back + rz * off);
     parts.g.rotation.y = P.yaw + Math.PI; scene.add(parts.g);
     if (isH) {
       parts.g.scale.set(1.15, 1.15, 1.15);
       const plume = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.5, 8), new THREE.MeshPhongMaterial({ color: hd.accent, shininess: 80 })); plume.position.set(0, 2.3, 0); parts.g.add(plume);
     }
-    const hp = isH ? Math.round((38 + 4 * Math.min(level, 12)) * 3 * (1 + 0.2 * save.lv.armyhp)) : Math.round((38 + 4 * Math.min(level, 12)) * (1 + 0.2 * save.lv.armyhp) * (hid === 'osman' ? 1.25 : 1));
+    const hp = isH ? Math.round((C.hp * C.dmg) * 3 * (1 + 0.2 * save.lv.armyhp)) : Math.round((C.hp * C.dmg) * (1 + 0.2 * save.lv.armyhp) * (heroKind() === 'osman' ? 1.25 : 1));
     allies.push({ g: parts.g, mats: parts.mats, blade: parts.blade, legL: parts.legL, legR: parts.legR, armR: parts.armR, armL: parts.armL, cape: parts.cape, hp: hp, maxHp: hp,
-      state: 'move', t: 0, cd: rnd(0.3, 1), speed: isH ? 3.9 : 3.4, yaw: P.yaw + Math.PI, walk: rnd(0, 6), flash: 0, slot: i, hitDone: false, hero: isH });
+      state: 'move', t: 0, cd: rnd(0.3, 1), speed: C.speed * (isH ? 1.15 : 1), windup: C.windup, yaw: P.yaw + Math.PI, walk: rnd(0, 6), flash: 0, slot: i, hitDone: false, hero: isH });
   }
 }
 function allyDeal(e, dmg) {
@@ -2845,15 +3391,15 @@ function updateAlly(a, dt) {
     if (a.state === 'move') {
       if (td > 1.8) { g.position.x += nx * a.speed * dt; g.position.z += nz * a.speed * dt; moving = 1; }
       else if (a.cd <= 0) { a.state = 'windup'; a.t = 0; }
-    } else if (a.state === 'windup') { a.t += dt; if (a.t >= 0.45) { a.state = 'strike'; a.t = 0; a.hitDone = false; } }
+    } else if (a.state === 'windup') { a.t += dt; if (a.t >= a.windup) { a.state = 'strike'; a.t = 0; a.hitDone = false; } }
     else if (a.state === 'strike') {
       a.t += dt;
-      if (!a.hitDone && a.t >= 0.08) { a.hitDone = true; if (te.state !== 'dead' && td < 2.6) allyDeal(te, a.hero ? (heroId() === 'fatih' ? 3 : 2) : Math.random() < 0.15 * save.lv.armydmg ? 2 : 1); }
+      if (!a.hitDone && a.t >= 0.08) { a.hitDone = true; if (te.state !== 'dead' && td < 2.6) allyDeal(te, a.hero ? (heroKind() === 'fatih' ? 3 : 2) : Math.random() < 0.15 * save.lv.armydmg ? 2 : 1); }
       if (a.t >= 0.2) { a.state = 'recover'; a.t = 0; }
-    } else if (a.state === 'recover') { a.t += dt; if (a.t >= 0.4) { a.state = 'move'; a.cd = rnd(0.9, 1.5) * (save.abil.mehter ? 0.75 : 1); } }
+    } else if (a.state === 'recover') { a.t += dt; if (a.t >= 0.5) { a.state = 'move'; a.cd = rnd(0.6, 1.3) * (save.abil.mehter ? 0.75 : 1); } }
   } else {
     a.state = 'move';
-    const n = allies.length, off = (a.slot - (n - 1) / 2) * 1.6, back = 3 + (a.slot % 2) * 1.3;
+    const n = allies.length, off = (a.slot - (n - 1) / 2) * Math.min(1.6, 14 / n), back = 3 + (a.slot % 3) * 1.3;
     const tx = P.pos.x + Math.sin(P.yaw) * back + Math.cos(P.yaw) * off, tz = P.pos.z + Math.cos(P.yaw) * back - Math.sin(P.yaw) * off;
     const dx = tx - g.position.x, dz = tz - g.position.z, d = Math.hypot(dx, dz);
     if (d > 0.5) { const sp = Math.min(a.speed * (d > 4 ? 1.6 : 1), d / dt); g.position.x += dx / d * sp * dt; g.position.z += dz / d * sp * dt; moving = Math.min(1, d / 2); a.yaw = angleLerp(a.yaw, Math.atan2(dx, dz), Math.min(1, dt * 6)); }
@@ -3072,6 +3618,10 @@ $('mapBack').addEventListener('click', toMenu);
 $('mapReset').addEventListener('click', () => { if (!resetArm) { resetArm = true; renderMap(); return; } save.fac = ''; save.map = {}; save.news = []; persist(); toMenu(); });
 $('mpBtn').addEventListener('click', () => { mpClose(); $('mpCodeShow').textContent = '----'; mpStatus(window.Peer ? 'Bir oda kur ya da arkadaşının kodunu yaz.' : 'Çok oyunculu bu sayfada çalışmıyor. Oyunu kendi sitenden aç.'); show('mpPanel'); });
 $('mpHost').addEventListener('click', mpHostRoom);
+$('exploreBtn').addEventListener('click', () => startGame('explore'));
+$('exitBtn').addEventListener('click', toMenu);
+$('marketBtn').addEventListener('click', openMarket);
+$('mkDone').addEventListener('click', () => { paused = false; show(null); });
 $('mpKind').addEventListener('click', () => { mpKind = mpKind === 'duel' ? 'coop' : 'duel'; $('mpKind').textContent = mpKind === 'duel' ? 'MOD: DÜELLO' : 'MOD: TAKIM (ORTAK SAVAŞ)'; mpStatus(mpKind === 'duel' ? 'Düello: birbirinizle dövüşün. Mod seçimini oda kuran yapar.' : 'Takım: omuz omuza düşman dalgalarına karşı savaşın. Mod seçimini oda kuran yapar.'); });
 $('mpJoin').addEventListener('click', mpJoinRoom);
 $('mpBack').addEventListener('click', () => { mpClose(); show('start'); });
@@ -3247,6 +3797,7 @@ function update(dt) {
     if (mode === 'battle') { updateProjectiles(dt); updateSiege(dt); updateUltiUI(); }
     if (mode === 'battle') for (const a of allies) updateAlly(a, dt);
     if (mode === 'mp' || coop) { mpUpdate(dt); if (coop === 'host') coopHostUpdate(dt); }
+    if (mode === 'explore') exploreUpdate(dt);
     for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].gone) enemies.splice(i, 1);
     /* separation and bounds */
     for (let i = 0; i < enemies.length; i++) {
@@ -3265,7 +3816,7 @@ function update(dt) {
       if (r > ARENA_R) { a.g.position.x *= ARENA_R / r; a.g.position.z *= ARENA_R / r; }
     }
     const pr = Math.hypot(P.pos.x, P.pos.z);
-    if (pr > ARENA_R - 0.6) { P.pos.x *= (ARENA_R - 0.6) / pr; P.pos.z *= (ARENA_R - 0.6) / pr; }
+    if (mode !== 'explore' && pr > ARENA_R - 0.6) { P.pos.x *= (ARENA_R - 0.6) / pr; P.pos.z *= (ARENA_R - 0.6) / pr; }
 
     /* level flow */
     if ((!P.dead || coopRemoteAlive()) && mode === 'battle') {
@@ -3287,6 +3838,8 @@ function update(dt) {
     if (mode === 'chest') {
       hudEls.waveTxt.textContent = 'SANDIK MODU';
       hudEls.foeTxt.textContent = 'Süre ' + Math.max(0, Math.ceil(chestTimeLeft)) + ' · Sandık ' + chestsOpened;
+    } else if (mode === 'explore') {
+      hudEls.waveTxt.textContent = 'AÇIK DÜNYA'; hudEls.foeTxt.textContent = 'Toplanan akçe: ' + runCoins;
     } else if (mode === 'mp') {
       hudEls.waveTxt.textContent = 'DÜELLO'; hudEls.foeTxt.textContent = 'Rakip: ' + (mpS.remote ? mpS.remote.name : '...');
     } else {
